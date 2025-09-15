@@ -1,0 +1,103 @@
+{{/* Enhanced structured data for better SEO */}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": {{ if .IsPage }}"BlogPosting"{{ else if .IsHome }}"WebSite"{{ else }}"WebPage"{{ end }},
+  {{- if .IsHome }}
+  "name": "{{ site.Title }}",
+  "url": "{{ site.BaseURL }}",
+  "description": "{{ site.Params.description }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ site.Params.author }}",
+    "url": "{{ site.BaseURL }}",
+    "jobTitle": "Technologist",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "DataChain Consulting"
+    },
+    "sameAs": [
+      {{- range site.Params.socialIcons }}
+      "{{ .url }}"{{ if ne (index (last 1 site.Params.socialIcons)) . }},{{ end }}
+      {{- end }}
+    ]
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "{{ site.BaseURL }}search/?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+  {{- else if .IsPage }}
+  "headline": "{{ .Title }}",
+  "description": "{{ with .Description }}{{ . }}{{ else }}{{ .Summary | truncate 160 }}{{ end }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ .Params.author | default site.Params.author }}"
+  },
+  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
+  "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
+  "url": "{{ .Permalink }}",
+  "mainEntityOfPage": "{{ .Permalink }}",
+  "publisher": {
+    "@type": "Person",
+    "name": "{{ site.Params.author }}"
+  },
+  {{- if .Params.image }}
+  "image": {
+    "@type": "ImageObject",
+    "url": "{{ .Params.image | absURL }}"
+  },
+  {{- end }}
+  {{- if .Params.tags }}
+  "keywords": [
+    {{- range $index, $tag := .Params.tags }}
+    "{{ $tag }}"{{ if ne $index (sub (len $.Params.tags) 1) }},{{ end }}
+    {{- end }}
+  ],
+  {{- end }}
+  "wordCount": {{ .WordCount }},
+  "articleBody": {{ .Plain | jsonify }}
+  {{- else }}
+  "name": "{{ .Title }}",
+  "url": "{{ .Permalink }}",
+  "description": "{{ with .Description }}{{ . }}{{ else }}{{ .Summary | truncate 160 }}{{ end }}"
+  {{- end }}
+}
+</script>
+
+{{/* Breadcrumb structured data */}}
+{{- if not .IsHome }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ site.BaseURL }}"
+    }
+    {{- if .Section }}
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "{{ .Section | title }}",
+      "item": "{{ site.BaseURL }}{{ .Section }}/"
+    }
+    {{- end }}
+    {{- if .IsPage }}
+    ,{
+      "@type": "ListItem",
+      "position": {{ if .Section }}3{{ else }}2{{ end }},
+      "name": "{{ .Title }}",
+      "item": "{{ .Permalink }}"
+    }
+    {{- end }}
+  ]
+}
+</script>
+{{- end }}

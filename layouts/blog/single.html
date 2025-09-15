@@ -1,0 +1,460 @@
+{{ define "sidebar" }}
+<div class="vscode-file-item active">
+    <i class="codicon codicon-file-text vscode-file-icon"></i>
+    <span>{{ .Title }}</span>
+</div>
+
+{{/* Table of Contents */}}
+<div class="vscode-toc-section">
+    <div class="vscode-section-header">
+        <i class="codicon codicon-list-tree"></i>
+        <span>Outline</span>
+    </div>
+    <div class="vscode-toc-content">
+        {{ .TableOfContents }}
+    </div>
+</div>
+
+{{/* Related posts */}}
+{{ $related := .Site.RegularPages.Related . | first 5 }}
+{{ if $related }}
+<div class="vscode-related-section">
+    <div class="vscode-section-header">
+        <i class="codicon codicon-references"></i>
+        <span>Related</span>
+    </div>
+    <div class="vscode-related-content">
+        {{ range $related }}
+        <div class="vscode-related-item">
+            <i class="codicon codicon-file-text"></i>
+            <a href="{{ .Permalink }}">{{ .Title }}</a>
+        </div>
+        {{ end }}
+    </div>
+</div>
+{{ end }}
+{{ end }}
+
+{{ define "tabs" }}
+<div class="vscode-tab active">
+    <i class="codicon codicon-markdown"></i>
+    <span>{{ .Title | truncate 30 }}.md</span>
+    <div class="vscode-tab-close">
+        <i class="codicon codicon-close"></i>
+    </div>
+</div>
+{{ end }}
+
+{{ define "main" }}
+<article class="vscode-post">
+    {{/* File header with metadata */}}
+    <div class="vscode-file-header">
+        <span class="vscode-file-icon">📄</span>
+        <span class="vscode-file-name">{{ .Title | truncate 50 }}.md</span>
+        <span class="vscode-file-modified">● Modified {{ .Date.Format "2006-01-02" }}</span>
+    </div>
+
+    {{/* Post metadata as YAML frontmatter */}}
+    <div class="vscode-frontmatter">
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">1</div>
+            <div class="vscode-code-line">
+                <span class="token punctuation">---</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">2</div>
+            <div class="vscode-code-line">
+                <span class="token property">title</span><span class="token punctuation">:</span> <span class="token string">"{{ .Title }}"</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">3</div>
+            <div class="vscode-code-line">
+                <span class="token property">author</span><span class="token punctuation">:</span> <span class="token string">"{{ .Params.author | default site.Params.author }}"</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">4</div>
+            <div class="vscode-code-line">
+                <span class="token property">date</span><span class="token punctuation">:</span> <span class="token string">"{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}"</span>
+            </div>
+        </div>
+        {{ if .Params.tags }}
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">5</div>
+            <div class="vscode-code-line">
+                <span class="token property">tags</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>{{ range $index, $tag := .Params.tags }}<span class="token string">"{{ $tag }}"</span>{{ if ne (add $index 1) (len $.Params.tags) }}<span class="token punctuation">,</span> {{ end }}{{ end }}<span class="token punctuation">]</span>
+            </div>
+        </div>
+        {{ end }}
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">6</div>
+            <div class="vscode-code-line">
+                <span class="token property">readingTime</span><span class="token punctuation">:</span> <span class="token number">{{ math.Round (div .WordCount 200.0) }}</span> <span class="token comment"># minutes</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">7</div>
+            <div class="vscode-code-line">
+                <span class="token property">wordCount</span><span class="token punctuation">:</span> <span class="token number">{{ .WordCount }}</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">8</div>
+            <div class="vscode-code-line">
+                <span class="token punctuation">---</span>
+            </div>
+        </div>
+    </div>
+
+    {{/* Post content */}}
+    <div class="vscode-post-content">
+        <div class="vscode-content-header">
+            <h1 class="vscode-post-title"># {{ .Title }}</h1>
+            <div class="vscode-post-meta">
+                <span class="vscode-meta-item">
+                    <i class="codicon codicon-account"></i>
+                    {{ .Params.author | default site.Params.author }}
+                </span>
+                <span class="vscode-meta-item">
+                    <i class="codicon codicon-calendar"></i>
+                    {{ .Date.Format "January 2, 2006" }}
+                </span>
+                <span class="vscode-meta-item">
+                    <i class="codicon codicon-clock"></i>
+                    {{ math.Round (div .WordCount 200.0) }} min read
+                </span>
+                {{ if .Params.tags }}
+                <span class="vscode-meta-item">
+                    <i class="codicon codicon-tag"></i>
+                    {{ delimit .Params.tags ", " }}
+                </span>
+                {{ end }}
+            </div>
+        </div>
+
+        <div class="vscode-markdown-content">
+            {{ .Content }}
+        </div>
+    </div>
+
+    {{/* Navigation */}}
+    <div class="vscode-post-nav">
+        <div class="vscode-nav-section">
+            {{ with .PrevInSection }}
+            <div class="vscode-nav-item vscode-nav-prev">
+                <div class="vscode-nav-label">
+                    <i class="codicon codicon-chevron-left"></i>
+                    Previous
+                </div>
+                <a href="{{ .Permalink }}" class="vscode-nav-title">{{ .Title }}</a>
+            </div>
+            {{ end }}
+
+            {{ with .NextInSection }}
+            <div class="vscode-nav-item vscode-nav-next">
+                <div class="vscode-nav-label">
+                    Next
+                    <i class="codicon codicon-chevron-right"></i>
+                </div>
+                <a href="{{ .Permalink }}" class="vscode-nav-title">{{ .Title }}</a>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+
+    {{/* Share buttons as code */}}
+    <div class="vscode-share-section">
+        <div class="vscode-share-header">
+            <h3>// Share this post</h3>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">1</div>
+            <div class="vscode-code-line">
+                <span class="token keyword">const</span> <span class="token variable">shareUrls</span> <span class="token operator">=</span> <span class="token punctuation">{</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">2</div>
+            <div class="vscode-code-line">
+                <span class="vscode-indent">  </span><span class="token property">twitter</span><span class="token punctuation">:</span> <span class="token string">"<a href="https://twitter.com/intent/tweet?url={{ .Permalink }}&text={{ .Title }}" target="_blank" class="vscode-share-link">Share on Twitter</a>"</span><span class="token punctuation">,</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">3</div>
+            <div class="vscode-code-line">
+                <span class="vscode-indent">  </span><span class="token property">linkedin</span><span class="token punctuation">:</span> <span class="token string">"<a href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink }}" target="_blank" class="vscode-share-link">Share on LinkedIn</a>"</span><span class="token punctuation">,</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">4</div>
+            <div class="vscode-code-line">
+                <span class="vscode-indent">  </span><span class="token property">copy</span><span class="token punctuation">:</span> <span class="token string">"<a href="#" onclick="navigator.clipboard.writeText('{{ .Permalink }}'); return false;" class="vscode-share-link">Copy URL</a>"</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">5</div>
+            <div class="vscode-code-line">
+                <span class="token punctuation">};</span>
+            </div>
+        </div>
+    </div>
+</article>
+
+<style>
+/* Blog post specific styles */
+.vscode-post {
+    font-family: var(--vscode-font-code);
+    line-height: 1.6;
+    color: var(--vscode-text-primary);
+}
+
+.vscode-frontmatter {
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: var(--vscode-radius);
+    padding: var(--vscode-padding-lg);
+    margin-bottom: var(--vscode-padding-xl);
+}
+
+.vscode-content-header {
+    margin-bottom: var(--vscode-padding-xl);
+    padding-bottom: var(--vscode-padding-lg);
+    border-bottom: 1px solid var(--vscode-border);
+}
+
+.vscode-post-title {
+    color: var(--vscode-syntax-keyword);
+    font-family: var(--vscode-font-code);
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin: 0 0 var(--vscode-padding-lg) 0;
+}
+
+.vscode-post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--vscode-padding-lg);
+    color: var(--vscode-text-secondary);
+    font-size: 12px;
+}
+
+.vscode-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.vscode-meta-item i {
+    color: var(--vscode-text-muted);
+}
+
+.vscode-markdown-content {
+    font-family: var(--vscode-font-ui);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--vscode-text-primary);
+}
+
+.vscode-markdown-content h1,
+.vscode-markdown-content h2,
+.vscode-markdown-content h3,
+.vscode-markdown-content h4 {
+    color: var(--vscode-syntax-keyword);
+    font-weight: 600;
+    margin-top: var(--vscode-padding-xl);
+    margin-bottom: var(--vscode-padding-lg);
+}
+
+.vscode-markdown-content h2 {
+    color: var(--vscode-syntax-function);
+    font-size: 1.8rem;
+}
+
+.vscode-markdown-content h3 {
+    color: var(--vscode-syntax-variable);
+    font-size: 1.4rem;
+}
+
+.vscode-markdown-content pre {
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: var(--vscode-radius);
+    padding: var(--vscode-padding-lg);
+    font-family: var(--vscode-font-code);
+    font-size: 13px;
+    overflow-x: auto;
+    margin: var(--vscode-padding-lg) 0;
+}
+
+.vscode-markdown-content code {
+    background: var(--vscode-bg-secondary);
+    color: var(--vscode-syntax-string);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: var(--vscode-font-code);
+    font-size: 0.9em;
+}
+
+.vscode-markdown-content blockquote {
+    border-left: 3px solid var(--vscode-accent-blue);
+    padding-left: var(--vscode-padding-lg);
+    margin: var(--vscode-padding-lg) 0;
+    color: var(--vscode-text-secondary);
+    background: var(--vscode-bg-secondary);
+    padding: var(--vscode-padding-lg);
+    border-radius: var(--vscode-radius);
+}
+
+.vscode-toc-section,
+.vscode-related-section {
+    margin: var(--vscode-padding-lg) 0;
+    padding-bottom: var(--vscode-padding-lg);
+    border-bottom: 1px solid var(--vscode-border);
+}
+
+.vscode-section-header {
+    display: flex;
+    align-items: center;
+    gap: var(--vscode-padding-sm);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--vscode-text-secondary);
+    text-transform: uppercase;
+    margin-bottom: var(--vscode-padding-sm);
+}
+
+.vscode-toc-content {
+    font-size: 12px;
+}
+
+.vscode-toc-content ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.vscode-toc-content li {
+    margin: 2px 0;
+}
+
+.vscode-toc-content a {
+    color: var(--vscode-text-primary);
+    text-decoration: none;
+    display: block;
+    padding: 2px var(--vscode-padding-sm);
+    border-radius: var(--vscode-radius);
+    transition: background-color 0.1s ease;
+}
+
+.vscode-toc-content a:hover {
+    background: var(--vscode-bg-hover);
+    color: var(--vscode-accent-blue);
+}
+
+.vscode-related-item {
+    display: flex;
+    align-items: center;
+    gap: var(--vscode-padding-sm);
+    padding: 2px 0;
+    font-size: 12px;
+}
+
+.vscode-related-item a {
+    color: var(--vscode-text-primary);
+    text-decoration: none;
+}
+
+.vscode-related-item a:hover {
+    color: var(--vscode-accent-blue);
+    text-decoration: underline;
+}
+
+.vscode-post-nav {
+    margin: var(--vscode-padding-xl) 0;
+    padding: var(--vscode-padding-lg);
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: var(--vscode-radius);
+}
+
+.vscode-nav-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--vscode-padding-lg);
+}
+
+.vscode-nav-item {
+    flex: 1;
+    max-width: 45%;
+}
+
+.vscode-nav-next {
+    text-align: right;
+}
+
+.vscode-nav-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--vscode-text-muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.vscode-nav-title {
+    color: var(--vscode-text-primary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.vscode-nav-title:hover {
+    color: var(--vscode-accent-blue);
+    text-decoration: underline;
+}
+
+.vscode-share-section {
+    margin-top: var(--vscode-padding-xl);
+}
+
+.vscode-share-header h3 {
+    color: var(--vscode-syntax-comment);
+    font-family: var(--vscode-font-code);
+    font-size: 14px;
+    margin: 0 0 var(--vscode-padding-sm) 0;
+}
+
+.vscode-share-link {
+    color: var(--vscode-syntax-string);
+    text-decoration: none;
+    transition: color 0.1s ease;
+}
+
+.vscode-share-link:hover {
+    color: var(--vscode-accent-orange);
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .vscode-nav-section {
+        flex-direction: column;
+        gap: var(--vscode-padding-lg);
+    }
+
+    .vscode-nav-item,
+    .vscode-nav-next {
+        max-width: 100%;
+        text-align: left;
+    }
+
+    .vscode-post-meta {
+        flex-direction: column;
+        gap: var(--vscode-padding-sm);
+    }
+}
+</style>
+{{ end }}

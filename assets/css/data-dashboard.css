@@ -1,0 +1,542 @@
+/**
+ * Data Stream Dashboard Styles
+ * Real-time data visualization and monitoring interface
+ * Created for Michael John Peña's Interactive Portfolio
+ */
+
+/* Dashboard Container */
+.vscode-data-dashboard {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--vscode-bg-primary);
+    overflow: hidden;
+}
+
+/* Dashboard Header */
+.vscode-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--vscode-bg-secondary);
+    border-bottom: 1px solid var(--vscode-border);
+}
+
+.vscode-dashboard-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vscode-text-primary);
+}
+
+.vscode-dashboard-title i {
+    color: var(--vscode-accent-blue);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.vscode-dashboard-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vscode-stream-toggle,
+.vscode-dashboard-clear {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    background: var(--vscode-accent-blue);
+    color: white;
+    border: none;
+    border-radius: 3px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.1s ease;
+}
+
+.vscode-stream-toggle:hover {
+    background: var(--vscode-accent-blue-hover);
+}
+
+.vscode-dashboard-clear {
+    background: var(--vscode-accent-orange);
+}
+
+.vscode-dashboard-clear:hover {
+    background: var(--vscode-accent-orange-hover);
+}
+
+.vscode-data-source-select {
+    background: var(--vscode-bg-primary);
+    color: var(--vscode-text-primary);
+    border: 1px solid var(--vscode-border);
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* Dashboard Content */
+.vscode-dashboard-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 16px;
+    overflow: hidden;
+}
+
+/* Metrics Panel */
+.vscode-metrics-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.vscode-metric-card {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: 6px;
+    transition: all 0.1s ease;
+}
+
+.vscode-metric-card:hover {
+    border-color: var(--vscode-accent-blue);
+    box-shadow: 0 2px 8px rgba(0, 122, 204, 0.2);
+}
+
+.vscode-metric-icon {
+    margin-right: 12px;
+    padding: 12px;
+    background: var(--vscode-bg-tertiary);
+    border-radius: 50%;
+    color: var(--vscode-accent-blue);
+}
+
+.vscode-metric-icon i {
+    font-size: 18px;
+}
+
+.vscode-metric-content {
+    flex: 1;
+}
+
+.vscode-metric-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--vscode-text-primary);
+    font-family: var(--vscode-font-code);
+    margin-bottom: 2px;
+}
+
+.vscode-metric-label {
+    font-size: 12px;
+    color: var(--vscode-text-muted);
+    text-transform: uppercase;
+}
+
+/* Charts Panel */
+.vscode-charts-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+}
+
+.vscode-chart-container {
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: 6px;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.vscode-chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.vscode-chart-header h4 {
+    margin: 0;
+    font-size: 14px;
+    color: var(--vscode-text-primary);
+}
+
+.vscode-chart-controls {
+    display: flex;
+    gap: 4px;
+}
+
+.vscode-chart-btn {
+    padding: 4px 8px;
+    background: var(--vscode-bg-primary);
+    border: 1px solid var(--vscode-border);
+    color: var(--vscode-text-secondary);
+    font-size: 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.vscode-chart-btn:hover {
+    background: var(--vscode-bg-hover);
+    color: var(--vscode-text-primary);
+}
+
+.vscode-chart-btn.active {
+    background: var(--vscode-accent-blue);
+    color: white;
+    border-color: var(--vscode-accent-blue);
+}
+
+canvas {
+    width: 100%;
+    height: 200px;
+    border-radius: 4px;
+}
+
+/* Stream Panel */
+.vscode-stream-panel {
+    grid-column: 1 / -1;
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: 6px;
+    padding: 16px;
+    max-height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.vscode-stream-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--vscode-border);
+}
+
+.vscode-stream-header h4 {
+    margin: 0;
+    font-size: 14px;
+    color: var(--vscode-text-primary);
+}
+
+.vscode-stream-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.vscode-status-indicator {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.vscode-status-indicator.streaming {
+    background: var(--vscode-accent-green);
+    color: white;
+    animation: pulse 1.5s infinite;
+}
+
+.vscode-status-indicator.stopped {
+    background: var(--vscode-text-muted);
+    color: white;
+}
+
+.vscode-stream-rate {
+    font-size: 11px;
+    color: var(--vscode-text-muted);
+    font-family: var(--vscode-font-code);
+}
+
+.vscode-stream-content {
+    flex: 1;
+    overflow-y: auto;
+    font-family: var(--vscode-font-code);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.vscode-stream-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+    color: var(--vscode-text-muted);
+    font-style: italic;
+}
+
+/* Stream Records */
+.vscode-stream-record {
+    margin-bottom: 8px;
+    padding: 8px;
+    background: var(--vscode-bg-primary);
+    border: 1px solid var(--vscode-border);
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    animation: slideInDown 0.3s ease-out;
+}
+
+@keyframes slideInDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.vscode-stream-record.success {
+    border-left: 3px solid var(--vscode-accent-green);
+}
+
+.vscode-stream-record.error {
+    border-left: 3px solid var(--vscode-accent-red);
+}
+
+.vscode-record-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+    font-size: 11px;
+}
+
+.vscode-record-time {
+    color: var(--vscode-text-muted);
+    font-family: var(--vscode-font-code);
+}
+
+.vscode-record-source {
+    background: var(--vscode-bg-tertiary);
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-weight: 500;
+    color: var(--vscode-accent-blue);
+}
+
+.vscode-record-status {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 1px 4px;
+    border-radius: 2px;
+    font-weight: 600;
+}
+
+.vscode-record-status.success {
+    color: var(--vscode-accent-green);
+}
+
+.vscode-record-status.error {
+    color: var(--vscode-accent-red);
+}
+
+.vscode-record-latency {
+    margin-left: auto;
+    color: var(--vscode-text-muted);
+    font-family: var(--vscode-font-code);
+}
+
+.vscode-record-data {
+    margin-top: 4px;
+    padding: 8px;
+    background: var(--vscode-bg-tertiary);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.vscode-record-data pre {
+    margin: 0;
+    font-size: 10px;
+    color: var(--vscode-syntax-string);
+}
+
+.vscode-record-data code {
+    font-family: inherit;
+}
+
+/* Enhanced Status Indicators */
+.vscode-metric-card .vscode-metric-icon.trending-up {
+    color: var(--vscode-accent-green);
+}
+
+.vscode-metric-card .vscode-metric-icon.trending-down {
+    color: var(--vscode-accent-red);
+}
+
+.vscode-metric-card .vscode-metric-icon.stable {
+    color: var(--vscode-accent-yellow);
+}
+
+/* Loading States */
+.vscode-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--vscode-text-muted);
+}
+
+.vscode-loading i {
+    margin-right: 8px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Error States */
+.vscode-error-state {
+    padding: 16px;
+    background: rgba(220, 53, 69, 0.1);
+    border: 1px solid var(--vscode-accent-red);
+    border-radius: 4px;
+    color: var(--vscode-accent-red);
+    text-align: center;
+}
+
+.vscode-error-state i {
+    margin-right: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .vscode-charts-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .vscode-metrics-panel {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .vscode-dashboard-content {
+        padding: 8px;
+    }
+
+    .vscode-metrics-panel {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .vscode-metric-card {
+        padding: 12px;
+    }
+
+    .vscode-metric-value {
+        font-size: 18px;
+    }
+
+    .vscode-chart-container {
+        padding: 12px;
+    }
+
+    .vscode-stream-panel {
+        max-height: 200px;
+    }
+
+    .vscode-record-header {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .vscode-metrics-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .vscode-dashboard-controls {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .vscode-stream-toggle,
+    .vscode-dashboard-clear {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+
+    .vscode-record-data {
+        display: none; /* Hide detailed data on very small screens */
+    }
+}
+
+/* Dark Mode Enhancements */
+.vscode-data-dashboard {
+    scrollbar-width: thin;
+    scrollbar-color: var(--vscode-bg-tertiary) var(--vscode-bg-primary);
+}
+
+.vscode-data-dashboard::-webkit-scrollbar {
+    width: 6px;
+}
+
+.vscode-data-dashboard::-webkit-scrollbar-track {
+    background: var(--vscode-bg-primary);
+}
+
+.vscode-data-dashboard::-webkit-scrollbar-thumb {
+    background: var(--vscode-bg-tertiary);
+    border-radius: 3px;
+}
+
+.vscode-data-dashboard::-webkit-scrollbar-thumb:hover {
+    background: var(--vscode-text-muted);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus indicators */
+.vscode-stream-toggle:focus,
+.vscode-dashboard-clear:focus,
+.vscode-data-source-select:focus,
+.vscode-chart-btn:focus {
+    outline: 2px solid var(--vscode-accent-blue);
+    outline-offset: 2px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .vscode-metric-card,
+    .vscode-chart-container,
+    .vscode-stream-panel {
+        border-width: 2px;
+    }
+
+    .vscode-stream-record {
+        border-width: 2px;
+    }
+}

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ if .IsHome }}{{ site.Title }} - Interactive Portfolio{{ else }}{{ .Title }} - {{ site.Title }}{{ end }}</title>
+
+    {{/* Enhanced meta tags */}}
+    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary | truncate 160 }}{{ else }}Interactive data engineering portfolio with coding playground, AI assistant, and gamified learning{{ end }}{{ end }}">
+    <meta name="author" content="{{ .Params.author | default site.Params.author }}">
+    <meta name="keywords" content="data engineering, interactive portfolio, coding playground, AI assistant, python, javascript, cloud, portfolio">
+
+    {{/* VS Code Theme CSS */}}
+    {{ $vscodeCSS := resources.Get "css/vscode-theme.css" }}
+    {{ if $vscodeCSS }}
+      <link rel="stylesheet" href="{{ $vscodeCSS.Permalink }}">
+    {{ else }}
+      <link rel="stylesheet" href="/assets/css/vscode-theme.css">
+    {{ end }}
+
+    {{/* Enhanced VS Code CSS */}}
+    {{ $enhancedCSS := resources.Get "css/vscode-enhanced.css" }}
+    {{ if $enhancedCSS }}
+      <link rel="stylesheet" href="{{ $enhancedCSS.Permalink }}">
+    {{ else }}
+      <link rel="stylesheet" href="/assets/css/vscode-enhanced.css">
+    {{ end }}
+
+    {{/* Data Dashboard CSS */}}
+    {{ $dashboardCSS := resources.Get "css/data-dashboard.css" }}
+    {{ if $dashboardCSS }}
+      <link rel="stylesheet" href="{{ $dashboardCSS.Permalink }}">
+    {{ else }}
+      <link rel="stylesheet" href="/assets/css/data-dashboard.css">
+    {{ end }}
+
+    {{/* AI Assistant CSS */}}
+    {{ $aiCSS := resources.Get "css/ai-assistant.css" }}
+    {{ if $aiCSS }}
+      <link rel="stylesheet" href="{{ $aiCSS.Permalink }}">
+    {{ else }}
+      <link rel="stylesheet" href="/assets/css/ai-assistant.css">
+    {{ end }}
+
+    {{/* Coding Playground CSS */}}
+    {{ $playgroundCSS := resources.Get "css/coding-playground.css" }}
+    {{ if $playgroundCSS }}
+      <link rel="stylesheet" href="{{ $playgroundCSS.Permalink }}">
+    {{ else }}
+      <link rel="stylesheet" href="/assets/css/coding-playground.css">
+    {{ end }}
+
+    {{/* Portfolio Integration CSS */}}
+    {{ $integrationCSS := resources.Get "css/portfolio-integration.css" }}
+    {{ if $integrationCSS }}
+      <link rel="stylesheet" href="{{ $integrationCSS.Permalink }}">
+    {{ else }}
+      <link rel="stylesheet" href="/assets/css/portfolio-integration.css">
+    {{ end }}
+
+    {{/* Portfolio Blog Enhanced CSS */}}
+    {{ $portfolioBlogCSS := resources.Get "css/portfolio-blog-enhanced.css" }}
+    {{ if $portfolioBlogCSS }}
+      <link rel="stylesheet" href="{{ $portfolioBlogCSS.Permalink }}">
+    {{ else }}
+      <link rel="stylesheet" href="/assets/css/portfolio-blog-enhanced.css">
+    {{ end }}
+
+    {{/* Syntax highlighting for VS Code theme */}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-vsc-dark-plus.min.css">
+
+    {{/* Icons for VS Code UI */}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codicon/0.0.35/codicon.min.css">
+
+    {{/* Progressive Web App */}}
+    <link rel="icon" href="/favicon.ico">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1e1e1e">
+</head>
+<body>
+    <div class="vscode-container">
+        {{/* VS Code Title Bar */}}
+        <div class="vscode-titlebar">
+            <div class="vscode-titlebar-title">
+                {{ if .IsHome }}Interactive Portfolio - Michael John Peña{{ else }}{{ .Title }}{{ end }} - Visual Studio Code
+            </div>
+            <div class="vscode-titlebar-controls">
+                <button class="vscode-control-button" title="Minimize">⎯</button>
+                <button class="vscode-control-button" title="Maximize">⎘</button>
+                <button class="vscode-control-button" title="Close">✕</button>
+            </div>
+        </div>
+
+        {{/* VS Code Menu Bar */}}
+        <div class="vscode-menubar">
+            <a href="/" class="vscode-menu-item">File</a>
+            <a href="/blog/" class="vscode-menu-item">Edit</a>
+            <span class="vscode-menu-item">Selection</span>
+            <span class="vscode-menu-item">View</span>
+            <span class="vscode-menu-item">Go</span>
+            <span class="vscode-menu-item">Run</span>
+            <span class="vscode-menu-item">Terminal</span>
+            <a href="/admin/" class="vscode-menu-item">Help</a>
+        </div>
+
+        {{/* Main Content Area */}}
+        <div class="vscode-main">
+            {{/* Enhanced Activity Bar */}}
+            <div class="vscode-activity-bar">
+                <div class="vscode-activity-item {{ if .IsHome }}active{{ end }}" data-activity="explorer" title="Explorer">
+                    <i class="codicon codicon-files"></i>
+                </div>
+                <div class="vscode-activity-item {{ if eq .Section "blog" }}active{{ end }}" data-activity="search" title="Search">
+                    <i class="codicon codicon-search"></i>
+                </div>
+                <div class="vscode-activity-item" data-activity="extensions" title="Extensions">
+                    <i class="codicon codicon-extensions"></i>
+                </div>
+                <div class="vscode-activity-spacer"></div>
+                <div class="vscode-activity-item" title="Settings">
+                    <i class="codicon codicon-settings-gear"></i>
+                </div>
+            </div>
+
+            {{/* Enhanced Sidebar with multiple panels */}}
+            <div class="vscode-sidebar">
+                {{/* File Explorer Panel */}}
+                <div class="vscode-file-explorer">
+                    {{ block "sidebar" . }}
+                    <div class="vscode-explorer-header">
+                        <span>EXPLORER</span>
+                        <div class="vscode-explorer-actions">
+                            <i class="codicon codicon-new-file" title="New File"></i>
+                            <i class="codicon codicon-new-folder" title="New Folder"></i>
+                            <i class="codicon codicon-refresh" title="Refresh"></i>
+                        </div>
+                    </div>
+                    <div class="vscode-file-tree">
+                        <div class="vscode-file-item file {{ if .IsHome }}active{{ end }}" data-path="README.md">
+                            <i class="codicon codicon-markdown vscode-file-icon"></i>
+                            <a href="/" class="vscode-file-name">README.md</a>
+                        </div>
+                        <div class="vscode-file-item directory" data-path="blog/" data-expandable="true">
+                            <i class="codicon codicon-chevron-right vscode-expand-icon"></i>
+                            <i class="codicon codicon-folder vscode-file-icon"></i>
+                            <a href="/blog/" class="vscode-file-name">blog/</a>
+                        </div>
+                        <div class="vscode-file-item directory" data-path="src/" data-expandable="true">
+                            <i class="codicon codicon-chevron-right vscode-expand-icon"></i>
+                            <i class="codicon codicon-folder vscode-file-icon"></i>
+                            <span class="vscode-file-name">src/</span>
+                        </div>
+                        <div class="vscode-file-item directory" data-path="challenges/" data-expandable="true">
+                            <i class="codicon codicon-chevron-right vscode-expand-icon"></i>
+                            <i class="codicon codicon-folder vscode-file-icon"></i>
+                            <span class="vscode-file-name">challenges/</span>
+                        </div>
+                        <div class="vscode-file-item file" data-path="achievements.json">
+                            <i class="codicon codicon-json vscode-file-icon"></i>
+                            <span class="vscode-file-name">achievements.json</span>
+                        </div>
+                    </div>
+                    {{ end }}
+                </div>
+            </div>
+
+            {{/* Enhanced Editor Area */}}
+            <div class="vscode-editor-area">
+                {{/* Enhanced Tab System */}}
+                <div class="vscode-editor-tabs">
+                    <div class="vscode-tab-list" id="vscode-tab-list">
+                        {{ block "tabs" . }}
+                        <div class="vscode-tab active">
+                            <i class="codicon {{ if .IsHome }}codicon-markdown{{ else }}codicon-file{{ end }}"></i>
+                            <span class="vscode-tab-name">{{ if .IsHome }}README.md{{ else }}{{ .Title }}{{ end }}</span>
+                            <i class="codicon codicon-close vscode-tab-close"></i>
+                        </div>
+                        {{ end }}
+                    </div>
+                    <div class="vscode-tab-actions">
+                        <i class="codicon codicon-split-horizontal" title="Split Editor"></i>
+                        <i class="codicon codicon-more" title="More Actions"></i>
+                    </div>
+                </div>
+
+                {{/* Enhanced Editor Content */}}
+                <div class="vscode-editor-content">
+                    {{ block "main" . }}{{ end }}
+                </div>
+
+                {{/* Terminal Panel */}}
+                <div class="vscode-terminal">
+                    <div class="vscode-terminal-header">
+                        <div class="vscode-terminal-tabs">
+                            <div class="vscode-terminal-tab active">
+                                <i class="codicon codicon-terminal"></i>
+                                <span>Terminal</span>
+                                <i class="codicon codicon-close vscode-terminal-close"></i>
+                            </div>
+                        </div>
+                        <div class="vscode-terminal-actions">
+                            <i class="codicon codicon-add" title="New Terminal"></i>
+                            <i class="codicon codicon-split-horizontal" title="Split Terminal"></i>
+                            <i class="codicon codicon-trash" title="Kill Terminal"></i>
+                        </div>
+                    </div>
+                    <div class="vscode-terminal-content">
+                        <div class="vscode-terminal-output" id="terminal-output"></div>
+                        <div class="vscode-terminal-input-line">
+                            <span class="vscode-terminal-prompt">portfolio@datachain:~$</span>
+                            <input type="text" class="vscode-terminal-input" id="terminal-input" placeholder="Type 'help' for available commands">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{/* Enhanced Status Bar */}}
+        <div class="vscode-status-bar">
+            <div class="vscode-status-item">
+                <i class="codicon codicon-git-branch"></i>
+                master
+            </div>
+            <div class="vscode-status-item">
+                <i class="codicon codicon-sync"></i>
+                Interactive Mode
+            </div>
+            <div class="vscode-status-item">
+                <i class="codicon codicon-check"></i>
+                0 Problems
+            </div>
+            <div class="vscode-status-item" style="margin-left: auto;">
+                <i class="codicon codicon-selection"></i>
+                Ln {{ .WordCount }}, Col 1
+            </div>
+            <div class="vscode-status-item">
+                <i class="codicon codicon-file-code"></i>
+                {{ if .IsHome }}Markdown{{ else }}{{ .Type | default "File" }}{{ end }}
+            </div>
+            <div class="vscode-status-item">
+                UTF-8
+            </div>
+            <div class="vscode-status-item">
+                LF
+            </div>
+            <div class="vscode-achievements-indicator">
+                <i class="codicon codicon-trophy"></i>
+                <span id="achievement-count">0</span>
+            </div>
+            <div class="vscode-status-item">
+                <i class="codicon codicon-smiley"></i>
+            </div>
+        </div>
+    </div>
+
+    {{/* Enhanced JavaScript for VS Code interactions */}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    {{/* Enhanced VS Code JavaScript */}}
+    {{ $enhancedJS := resources.Get "js/vscode-enhanced.js" }}
+    {{ if $enhancedJS }}
+      <script src="{{ $enhancedJS.Permalink }}"></script>
+    {{ else }}
+      <script src="/assets/js/vscode-enhanced.js"></script>
+    {{ end }}
+
+    {{/* Data Dashboard JavaScript */}}
+    {{ $dashboardJS := resources.Get "js/data-stream-dashboard.js" }}
+    {{ if $dashboardJS }}
+      <script src="{{ $dashboardJS.Permalink }}"></script>
+    {{ else }}
+      <script src="/assets/js/data-stream-dashboard.js"></script>
+    {{ end }}
+
+    {{/* AI Assistant JavaScript */}}
+    {{ $aiJS := resources.Get "js/ai-assistant.js" }}
+    {{ if $aiJS }}
+      <script src="{{ $aiJS.Permalink }}"></script>
+    {{ else }}
+      <script src="/assets/js/ai-assistant.js"></script>
+    {{ end }}
+
+    {{/* Coding Playground JavaScript */}}
+    {{ $playgroundJS := resources.Get "js/coding-playground.js" }}
+    {{ if $playgroundJS }}
+      <script src="{{ $playgroundJS.Permalink }}"></script>
+    {{ else }}
+      <script src="/assets/js/coding-playground.js"></script>
+    {{ end }}
+
+    {{/* Portfolio Integration JavaScript */}}
+    {{ $integrationJS := resources.Get "js/portfolio-integration.js" }}
+    {{ if $integrationJS }}
+      <script src="{{ $integrationJS.Permalink }}"></script>
+    {{ else }}
+      <script src="/assets/js/portfolio-integration.js"></script>
+    {{ end }}
+
+    {{/* Portfolio Blog Enhanced JavaScript */}}
+    {{ $portfolioBlogJS := resources.Get "js/portfolio-blog-enhanced.js" }}
+    {{ if $portfolioBlogJS }}
+      <script src="{{ $portfolioBlogJS.Permalink }}"></script>
+    {{ else }}
+      <script src="/assets/js/portfolio-blog-enhanced.js"></script>
+    {{ end }}
+
+    {{/* Initialize features after page load */}}
+    <script>
+        // Initialize enhanced features when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Interactive Portfolio Loading...');
+
+            // Show welcome message in terminal
+            setTimeout(() => {
+                if (window.vscodeEnhanced) {
+                    window.vscodeEnhanced.addTerminalOutput('Welcome to Michael\'s Interactive Data Engineering Portfolio!');
+                    window.vscodeEnhanced.addTerminalOutput('Type "help" to explore features, or click files to start coding!');
+                    window.vscodeEnhanced.unlockAchievement('first_visit');
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

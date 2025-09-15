@@ -1,0 +1,77 @@
+{{/* Extended head content for PWA and performance */}}
+
+{{/* Service Worker Registration */}}
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then((registration) => {
+        console.log('SW registered: ', registration);
+      })
+      .catch((registrationError) => {
+        console.log('SW registration failed: ', registrationError);
+      });
+  });
+}
+</script>
+
+{{/* PWA Install Prompt */}}
+<script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show install button if needed
+});
+</script>
+
+{{/* Performance optimizations */}}
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+{{/* Critical CSS inlining for above-the-fold content */}}
+<style>
+:root {
+  --primary-color: #2e2e33;
+  --text-color: #333;
+  --bg-color: #fff;
+  --border-color: #e1e1e1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary-color: #fff;
+    --text-color: #e1e1e1;
+    --bg-color: #1e1e1e;
+    --border-color: #2e2e33;
+  }
+}
+
+/* Critical above-the-fold styles */
+.profile {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.profile_inner img {
+  border-radius: 50%;
+  margin-bottom: 1rem;
+}
+
+/* Performance optimizations */
+img[loading="lazy"] {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+img[loading="lazy"].loaded {
+  opacity: 1;
+}
+</style>
+
+{{/* Enhanced structured data */}}
+{{ partial "structured-data.html" . }}
+
+{{/* Preload important fonts */}}
+<link rel="preload" href="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2" as="font" type="font/woff2" crossorigin>

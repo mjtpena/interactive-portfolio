@@ -1,0 +1,357 @@
+{{ define "sidebar" }}
+<div class="vscode-file-item active">
+    <i class="codicon codicon-search vscode-file-icon"></i>
+    <span>Search Blog Posts</span>
+</div>
+<div class="vscode-search-section">
+    <input type="text" id="blogSearch" placeholder="Search posts..." class="vscode-search-input">
+    <div class="vscode-search-results" id="searchResults">
+        {{ range .Pages }}
+        <div class="vscode-search-result" data-title="{{ .Title }}" data-tags="{{ if .Params.tags }}{{ delimit .Params.tags " " }}{{ end }}">
+            <div class="vscode-result-title">
+                <i class="codicon codicon-file-text"></i>
+                <a href="{{ .Permalink }}">{{ .Title }}</a>
+            </div>
+            <div class="vscode-result-meta">
+                <span class="vscode-result-date">{{ .Date.Format "2006-01-02" }}</span>
+                {{ if .Params.tags }}
+                <span class="vscode-result-tags">{{ delimit .Params.tags ", " }}</span>
+                {{ end }}
+            </div>
+        </div>
+        {{ end }}
+    </div>
+</div>
+{{ end }}
+
+{{ define "tabs" }}
+<div class="vscode-tab active">
+    <i class="codicon codicon-list-unordered"></i>
+    <span>blog-posts.js</span>
+    <div class="vscode-tab-close">
+        <i class="codicon codicon-close"></i>
+    </div>
+</div>
+{{ end }}
+
+{{ define "main" }}
+<div class="vscode-blog-list">
+    {{/* File header */}}
+    <div class="vscode-file-header">
+        <span class="vscode-file-icon">📝</span>
+        <span class="vscode-file-name">blog-posts.js</span>
+        <span class="vscode-file-modified">● Modified</span>
+    </div>
+
+    {{/* Blog posts as JavaScript array */}}
+    <div class="vscode-code-block">
+        <div class="vscode-line-number">1</div>
+        <div class="vscode-code-line">
+            <span class="token comment">/**</span>
+        </div>
+    </div>
+    <div class="vscode-code-block">
+        <div class="vscode-line-number">2</div>
+        <div class="vscode-code-line">
+            <span class="token comment"> * Blog Posts Collection</span>
+        </div>
+    </div>
+    <div class="vscode-code-block">
+        <div class="vscode-line-number">3</div>
+        <div class="vscode-code-line">
+            <span class="token comment"> * Total posts: {{ len .Pages }}</span>
+        </div>
+    </div>
+    <div class="vscode-code-block">
+        <div class="vscode-line-number">4</div>
+        <div class="vscode-code-line">
+            <span class="token comment"> * Author: {{ site.Params.author }}</span>
+        </div>
+    </div>
+    <div class="vscode-code-block">
+        <div class="vscode-line-number">5</div>
+        <div class="vscode-code-line">
+            <span class="token comment"> */</span>
+        </div>
+    </div>
+
+    <div class="vscode-code-block">
+        <div class="vscode-line-number">6</div>
+        <div class="vscode-code-line">
+            <span class="token keyword">const</span> <span class="token variable">blogPosts</span> <span class="token operator">=</span> <span class="token punctuation">[</span>
+        </div>
+    </div>
+
+    {{ range $index, $post := .Pages }}
+    <div class="vscode-post-block" data-year="{{ .Date.Format "2006" }}">
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">{{ add $index 7 }}</div>
+            <div class="vscode-code-line">
+                <span class="vscode-indent">  </span><span class="token punctuation">{</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">{{ add $index 8 }}</div>
+            <div class="vscode-code-line">
+                <span class="vscode-indent">    </span><span class="token property">id</span><span class="token punctuation">:</span> <span class="token number">{{ add $index 1 }}</span><span class="token punctuation">,</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">{{ add $index 9 }}</div>
+            <div class="vscode-code-line">
+                <span class="vscode-indent">    </span><span class="token property">title</span><span class="token punctuation">:</span> <span class="token string">"<a href="{{ .Permalink }}" class="vscode-post-link">{{ .Title }}</a>"</span><span class="token punctuation">,</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">{{ add $index 10 }}</div>
+            <div class="vscode-code-line">
+                <span class="vscode-indent">    </span><span class="token property">author</span><span class="token punctuation">:</span> <span class="token string">"{{ .Params.author | default site.Params.author }}"</span><span class="token punctuation">,</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">{{ add $index 11 }}</div>
+            <div class="vscode-code-line">
+                <span class="vscode-indent">    </span><span class="token property">publishDate</span><span class="token punctuation">:</span> <span class="token string">"{{ .Date.Format "2006-01-02" }}"</span><span class="token punctuation">,</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">{{ add $index 12 }}</div>
+            <div class="vscode-code-line">
+                <span class="vscode-indent">    </span><span class="token property">readingTime</span><span class="token punctuation">:</span> <span class="token number">{{ math.Round (div .WordCount 200.0) }}</span><span class="token punctuation">,</span> <span class="token comment">// minutes</span>
+            </div>
+        </div>
+        {{ if .Params.tags }}
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">{{ add $index 13 }}</div>
+            <div class="vscode-code-line">
+                <span class="vscode-indent">    </span><span class="token property">tags</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>{{ $tagsLen := len .Params.tags }}{{ range $tagIndex, $tag := .Params.tags }}<span class="token string">"{{ $tag }}"</span>{{ if ne (add $tagIndex 1) $tagsLen }}<span class="token punctuation">,</span> {{ end }}{{ end }}<span class="token punctuation">]</span><span class="token punctuation">,</span>
+            </div>
+        </div>
+        {{ end }}
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">{{ add $index 14 }}</div>
+            <div class="vscode-code-line">
+                <span class="vscode-indent">    </span><span class="token property">summary</span><span class="token punctuation">:</span> <span class="token string">"{{ .Summary | truncate 100 }}"</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">{{ add $index 15 }}</div>
+            <div class="vscode-code-line">
+                <span class="vscode-indent">  </span><span class="token punctuation">}</span>{{ if ne (add $index 1) (len $.Pages) }}<span class="token punctuation">,</span>{{ end }}
+            </div>
+        </div>
+    </div>
+    {{ end }}
+
+    <div class="vscode-code-block">
+        <div class="vscode-line-number">{{ add (len .Pages) 16 }}</div>
+        <div class="vscode-code-line">
+            <span class="token punctuation">];</span>
+        </div>
+    </div>
+
+    {{/* Export statement */}}
+    <div class="vscode-code-block">
+        <div class="vscode-line-number">{{ add (len .Pages) 18 }}</div>
+        <div class="vscode-code-line">
+            <span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token variable">blogPosts</span><span class="token punctuation">;</span>
+        </div>
+    </div>
+
+    {{/* Year filtering section */}}
+    <div class="vscode-filter-section">
+        <div class="vscode-filter-header">
+            <h3>// Filter by Year</h3>
+        </div>
+        <div class="vscode-filter-buttons">
+            <button class="vscode-filter-btn active" data-year="all">All Posts</button>
+            {{ range (sort (.Pages.GroupByDate "2006") "Key" "desc") }}
+            <button class="vscode-filter-btn" data-year="{{ .Key }}">{{ .Key }} ({{ len .Pages }})</button>
+            {{ end }}
+        </div>
+    </div>
+
+    {{/* Stats section */}}
+    <div class="vscode-stats-section">
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">{{ add (len .Pages) 20 }}</div>
+            <div class="vscode-code-line">
+                <span class="token comment">// Blog Statistics</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">{{ add (len .Pages) 21 }}</div>
+            <div class="vscode-code-line">
+                <span class="token keyword">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">`Total posts: {{ len .Pages }}`</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">{{ add (len .Pages) 22 }}</div>
+            <div class="vscode-code-line">
+                <span class="token keyword">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">`Total words: {{ .WordCount }}`</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Blog list specific styles */
+.vscode-search-section {
+    margin: var(--vscode-padding-lg) 0;
+}
+
+.vscode-search-input {
+    width: 100%;
+    padding: var(--vscode-padding-sm);
+    background: var(--vscode-bg-primary);
+    border: 1px solid var(--vscode-border);
+    color: var(--vscode-text-primary);
+    font-family: var(--vscode-font-code);
+    font-size: 12px;
+    border-radius: var(--vscode-radius);
+}
+
+.vscode-search-input:focus {
+    outline: 1px solid var(--vscode-accent-blue);
+    border-color: var(--vscode-accent-blue);
+}
+
+.vscode-search-result {
+    padding: var(--vscode-padding-sm);
+    border-radius: var(--vscode-radius);
+    margin: 4px 0;
+    cursor: pointer;
+}
+
+.vscode-search-result:hover {
+    background: var(--vscode-bg-hover);
+}
+
+.vscode-result-title {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+}
+
+.vscode-result-title i {
+    margin-right: var(--vscode-padding-sm);
+    color: var(--vscode-text-muted);
+}
+
+.vscode-result-title a {
+    color: var(--vscode-text-primary);
+    text-decoration: none;
+}
+
+.vscode-result-meta {
+    font-size: 10px;
+    color: var(--vscode-text-muted);
+    margin-top: 2px;
+    margin-left: 20px;
+}
+
+.vscode-post-block {
+    margin: var(--vscode-padding-sm) 0;
+}
+
+.vscode-post-link {
+    color: var(--vscode-syntax-string);
+    text-decoration: none;
+    transition: color 0.1s ease;
+}
+
+.vscode-post-link:hover {
+    color: var(--vscode-accent-orange);
+    text-decoration: underline;
+}
+
+.vscode-filter-section {
+    margin: var(--vscode-padding-xl) 0;
+    padding: var(--vscode-padding-lg);
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: var(--vscode-radius);
+}
+
+.vscode-filter-header h3 {
+    color: var(--vscode-syntax-comment);
+    font-family: var(--vscode-font-code);
+    font-size: 14px;
+    margin: 0 0 var(--vscode-padding-sm) 0;
+}
+
+.vscode-filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--vscode-padding-sm);
+}
+
+.vscode-filter-btn {
+    padding: 4px var(--vscode-padding-sm);
+    background: var(--vscode-bg-tertiary);
+    border: 1px solid var(--vscode-border);
+    color: var(--vscode-text-primary);
+    font-size: 11px;
+    border-radius: var(--vscode-radius);
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.vscode-filter-btn:hover {
+    background: var(--vscode-bg-hover);
+}
+
+.vscode-filter-btn.active {
+    background: var(--vscode-accent-blue);
+    color: white;
+    border-color: var(--vscode-accent-blue);
+}
+
+.vscode-stats-section {
+    margin-top: var(--vscode-padding-xl);
+}
+</style>
+
+<script>
+// Blog search functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('blogSearch');
+    const searchResults = document.querySelectorAll('.vscode-search-result');
+    const filterButtons = document.querySelectorAll('.vscode-filter-btn');
+    const postBlocks = document.querySelectorAll('.vscode-post-block');
+
+    // Search functionality
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            searchResults.forEach(result => {
+                const title = result.dataset.title.toLowerCase();
+                const tags = result.dataset.tags.toLowerCase();
+                const matches = title.includes(query) || tags.includes(query);
+                result.style.display = matches ? 'block' : 'none';
+            });
+        });
+    }
+
+    // Year filtering
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const year = this.dataset.year;
+
+            // Update active button
+            filterButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            // Filter posts
+            postBlocks.forEach(block => {
+                if (year === 'all' || block.dataset.year === year) {
+                    block.style.display = 'block';
+                } else {
+                    block.style.display = 'none';
+                }
+            });
+        });
+    });
+});
+</script>
+{{ end }}

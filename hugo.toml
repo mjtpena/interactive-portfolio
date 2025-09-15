@@ -1,0 +1,12 @@
+baseURL = "https://mjtpena.github.io/interactive-portfolio/"
+title = "Interactive Portfolio - Michael John Peña"
+languageCode = "en-us"
+
+[params]
+  description = "Interactive data engineering portfolio with coding playground, AI assistant, and gamified learning"
+  author = "Michael John Peña"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

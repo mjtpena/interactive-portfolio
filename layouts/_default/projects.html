@@ -1,0 +1,889 @@
+{{ define "sidebar" }}
+<div class="vscode-file-item active">
+    <i class="codicon codicon-briefcase vscode-file-icon"></i>
+    <span>{{ .Title }}</span>
+</div>
+
+{{/* Project Categories */}}
+<div class="vscode-portfolio-section">
+    <div class="vscode-section-header">
+        <i class="codicon codicon-folder"></i>
+        <span>Categories</span>
+    </div>
+    <div class="vscode-project-categories">
+        <div class="vscode-category-item active" data-category="all">
+            <i class="codicon codicon-folder-opened"></i>
+            <span>All Projects</span>
+        </div>
+        <div class="vscode-category-item" data-category="ai">
+            <i class="codicon codicon-cpu"></i>
+            <span>AI & ML</span>
+        </div>
+        <div class="vscode-category-item" data-category="data-engineering">
+            <i class="codicon codicon-database"></i>
+            <span>Data Engineering</span>
+        </div>
+        <div class="vscode-category-item" data-category="blockchain">
+            <i class="codicon codicon-link"></i>
+            <span>Blockchain</span>
+        </div>
+        <div class="vscode-category-item" data-category="cloud">
+            <i class="codicon codicon-cloud"></i>
+            <span>Cloud Platforms</span>
+        </div>
+    </div>
+</div>
+
+{{/* Quick Stats */}}
+<div class="vscode-portfolio-section">
+    <div class="vscode-section-header">
+        <i class="codicon codicon-graph"></i>
+        <span>Statistics</span>
+    </div>
+    <div class="vscode-project-stats">
+        <div class="vscode-stat-item">
+            <span class="vscode-stat-value" id="total-projects">12</span>
+            <span class="vscode-stat-label">Total Projects</span>
+        </div>
+        <div class="vscode-stat-item">
+            <span class="vscode-stat-value" id="active-projects">5</span>
+            <span class="vscode-stat-label">Active</span>
+        </div>
+        <div class="vscode-stat-item">
+            <span class="vscode-stat-value" id="tech-stack">15</span>
+            <span class="vscode-stat-label">Technologies</span>
+        </div>
+    </div>
+</div>
+{{ end }}
+
+{{ define "tabs" }}
+<div class="vscode-tab active">
+    <i class="codicon codicon-briefcase"></i>
+    <span>{{ .Title }}</span>
+    <div class="vscode-tab-close">
+        <i class="codicon codicon-close"></i>
+    </div>
+</div>
+{{ end }}
+
+{{ define "main" }}
+<article class="vscode-projects-page">
+    {{/* File header */}}
+    <div class="vscode-file-header">
+        <span class="vscode-file-icon">💼</span>
+        <span class="vscode-file-name">{{ .Title }}.md</span>
+        <span class="vscode-file-modified">● Updated {{ now.Format "2006-01-02" }}</span>
+    </div>
+
+    {{/* YAML frontmatter */}}
+    <div class="vscode-frontmatter">
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">1</div>
+            <div class="vscode-code-line">
+                <span class="token punctuation">---</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">2</div>
+            <div class="vscode-code-line">
+                <span class="token property">title</span><span class="token punctuation">:</span> <span class="token string">"{{ .Title }}"</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">3</div>
+            <div class="vscode-code-line">
+                <span class="token property">author</span><span class="token punctuation">:</span> <span class="token string">"{{ site.Params.author }}"</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">4</div>
+            <div class="vscode-code-line">
+                <span class="token property">updated</span><span class="token punctuation">:</span> <span class="token string">"{{ now.Format "2006-01-02T15:04:05Z07:00" }}"</span>
+            </div>
+        </div>
+        <div class="vscode-code-block">
+            <div class="vscode-line-number">5</div>
+            <div class="vscode-code-line">
+                <span class="token punctuation">---</span>
+            </div>
+        </div>
+    </div>
+
+    {{/* Main content */}}
+    <div class="vscode-projects-content">
+        <h1 class="vscode-project-title"># {{ .Title }}</h1>
+
+        {{/* Filter Controls */}}
+        <div class="vscode-project-filters">
+            <div class="vscode-filter-group">
+                <label>Status:</label>
+                <button class="vscode-filter-btn active" data-filter-type="status" data-filter-value="all">All</button>
+                <button class="vscode-filter-btn" data-filter-type="status" data-filter-value="active">Active</button>
+                <button class="vscode-filter-btn" data-filter-type="status" data-filter-value="completed">Completed</button>
+                <button class="vscode-filter-btn" data-filter-type="status" data-filter-value="archived">Archived</button>
+            </div>
+            <div class="vscode-filter-group">
+                <label>Type:</label>
+                <button class="vscode-filter-btn active" data-filter-type="type" data-filter-value="all">All Types</button>
+                <button class="vscode-filter-btn" data-filter-type="type" data-filter-value="ai">AI & ML</button>
+                <button class="vscode-filter-btn" data-filter-type="type" data-filter-value="data-engineering">Data Engineering</button>
+                <button class="vscode-filter-btn" data-filter-type="type" data-filter-value="blockchain">Blockchain</button>
+            </div>
+        </div>
+
+        {{/* Featured Projects */}}
+        <div class="vscode-featured-section">
+            <h2 class="vscode-section-title">## Featured Projects</h2>
+            <div class="vscode-featured-grid" id="featured-projects">
+                <!-- Featured projects will be populated by JavaScript -->
+            </div>
+        </div>
+
+        {{/* All Projects Grid */}}
+        <div class="vscode-all-projects-section">
+            <h2 class="vscode-section-title">## All Projects</h2>
+            <div class="vscode-projects-grid" id="all-projects">
+                <!-- All projects will be populated by JavaScript -->
+            </div>
+        </div>
+
+        {{/* Technologies Section */}}
+        <div class="vscode-tech-section">
+            <h2 class="vscode-section-title">## Technology Stack</h2>
+            <div class="vscode-tech-cloud" id="tech-cloud">
+                <!-- Technology tags will be populated by JavaScript -->
+            </div>
+        </div>
+
+        {{/* Interactive Project Demo Section */}}
+        <div class="vscode-demo-section">
+            <h2 class="vscode-section-title">## Interactive Demos</h2>
+            <div class="vscode-demo-container">
+                <div class="vscode-demo-tabs">
+                    <button class="vscode-demo-tab active" data-demo="data-pipeline">Data Pipeline Simulator</button>
+                    <button class="vscode-demo-tab" data-demo="ai-workflow">AI Workflow Builder</button>
+                    <button class="vscode-demo-tab" data-demo="blockchain-explorer">Blockchain Explorer</button>
+                </div>
+                <div class="vscode-demo-content" id="demo-content">
+                    <!-- Demo content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{/* Project details modal placeholder */}}
+    <div class="vscode-project-modal" id="project-modal">
+        <div class="vscode-project-modal-content">
+            <div class="vscode-project-modal-header">
+                <h3 id="modal-title">Project Details</h3>
+                <button class="vscode-close-btn" id="close-project-modal">
+                    <i class="codicon codicon-close"></i>
+                </button>
+            </div>
+            <div class="vscode-project-modal-body" id="modal-body">
+                <!-- Project details will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+</article>
+
+<style>
+/* Projects page specific styles */
+.vscode-projects-page {
+    font-family: var(--vscode-font-code);
+    color: var(--vscode-text-primary);
+}
+
+.vscode-project-title {
+    color: var(--vscode-syntax-keyword);
+    font-size: 2.5rem;
+    margin-bottom: var(--vscode-padding-xl);
+}
+
+.vscode-project-filters {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vscode-padding-md);
+    margin-bottom: var(--vscode-padding-xl);
+    padding: var(--vscode-padding-lg);
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: var(--vscode-radius);
+}
+
+.vscode-filter-group {
+    display: flex;
+    align-items: center;
+    gap: var(--vscode-padding-sm);
+    flex-wrap: wrap;
+}
+
+.vscode-filter-group label {
+    font-size: 12px;
+    color: var(--vscode-text-secondary);
+    min-width: 60px;
+}
+
+.vscode-featured-grid,
+.vscode-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--vscode-padding-lg);
+    margin-bottom: var(--vscode-padding-xl);
+}
+
+.vscode-project-card {
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: var(--vscode-radius);
+    padding: var(--vscode-padding-lg);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.vscode-project-card:hover {
+    background: var(--vscode-bg-hover);
+    border-color: var(--vscode-accent-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 122, 204, 0.2);
+}
+
+.vscode-project-card.featured {
+    border-color: var(--vscode-accent-orange);
+    background: linear-gradient(135deg, var(--vscode-bg-secondary) 0%, rgba(255, 165, 0, 0.05) 100%);
+}
+
+.vscode-project-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: var(--vscode-padding-md);
+}
+
+.vscode-project-info h3 {
+    color: var(--vscode-text-primary);
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.vscode-project-type {
+    font-size: 10px;
+    color: var(--vscode-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.vscode-project-status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.vscode-project-status.active {
+    background: var(--vscode-accent-green);
+    color: white;
+}
+
+.vscode-project-status.completed {
+    background: var(--vscode-accent-blue);
+    color: white;
+}
+
+.vscode-project-status.archived {
+    background: var(--vscode-text-muted);
+    color: white;
+}
+
+.vscode-project-description {
+    color: var(--vscode-text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: var(--vscode-padding-md);
+}
+
+.vscode-project-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: var(--vscode-padding-md);
+}
+
+.vscode-tech-tag {
+    font-size: 9px;
+    padding: 2px 6px;
+    background: var(--vscode-accent-blue);
+    color: white;
+    border-radius: 2px;
+    opacity: 0.9;
+}
+
+.vscode-project-links {
+    display: flex;
+    gap: var(--vscode-padding-sm);
+    margin-top: auto;
+}
+
+.vscode-project-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    background: var(--vscode-bg-primary);
+    border: 1px solid var(--vscode-border);
+    border-radius: 4px;
+    color: var(--vscode-text-primary);
+    text-decoration: none;
+    font-size: 10px;
+    transition: all 0.1s ease;
+}
+
+.vscode-project-link:hover {
+    background: var(--vscode-bg-hover);
+    border-color: var(--vscode-accent-blue);
+    color: var(--vscode-accent-blue);
+}
+
+/* Technology Cloud */
+.vscode-tech-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--vscode-padding-sm);
+    margin-bottom: var(--vscode-padding-xl);
+}
+
+.vscode-tech-item {
+    padding: 8px 16px;
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: 20px;
+    color: var(--vscode-text-primary);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.vscode-tech-item:hover {
+    background: var(--vscode-accent-blue);
+    color: white;
+    transform: scale(1.05);
+}
+
+.vscode-tech-count {
+    font-size: 10px;
+    opacity: 0.7;
+    margin-left: 4px;
+}
+
+/* Demo Section */
+.vscode-demo-section {
+    margin-top: var(--vscode-padding-xl);
+}
+
+.vscode-demo-container {
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: var(--vscode-radius);
+    overflow: hidden;
+}
+
+.vscode-demo-tabs {
+    display: flex;
+    background: var(--vscode-bg-tertiary);
+    border-bottom: 1px solid var(--vscode-border);
+}
+
+.vscode-demo-tab {
+    padding: 12px 20px;
+    background: none;
+    border: none;
+    color: var(--vscode-text-secondary);
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.1s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.vscode-demo-tab:hover,
+.vscode-demo-tab.active {
+    color: var(--vscode-text-primary);
+    background: var(--vscode-bg-hover);
+    border-bottom-color: var(--vscode-accent-blue);
+}
+
+.vscode-demo-content {
+    padding: var(--vscode-padding-xl);
+    min-height: 300px;
+}
+
+/* Project Categories Sidebar */
+.vscode-project-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.vscode-category-item {
+    display: flex;
+    align-items: center;
+    gap: var(--vscode-padding-sm);
+    padding: 6px var(--vscode-padding-sm);
+    cursor: pointer;
+    font-size: 11px;
+    color: var(--vscode-text-secondary);
+    border-radius: var(--vscode-radius);
+    transition: all 0.1s ease;
+}
+
+.vscode-category-item:hover,
+.vscode-category-item.active {
+    background: var(--vscode-bg-hover);
+    color: var(--vscode-text-primary);
+}
+
+/* Project Modal */
+.vscode-project-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1005;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.vscode-project-modal-content {
+    background: var(--vscode-bg-secondary);
+    border-radius: 12px;
+    width: 800px;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.vscode-project-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: var(--vscode-bg-tertiary);
+    border-bottom: 1px solid var(--vscode-border);
+}
+
+.vscode-project-modal-header h3 {
+    margin: 0;
+    color: var(--vscode-text-primary);
+    font-size: 18px;
+}
+
+.vscode-project-modal-body {
+    padding: 24px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.vscode-close-btn {
+    background: none;
+    border: none;
+    color: var(--vscode-text-muted);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.1s ease;
+}
+
+.vscode-close-btn:hover {
+    background: var(--vscode-bg-hover);
+    color: var(--vscode-text-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .vscode-featured-grid,
+    .vscode-projects-grid {
+        grid-template-columns: 1fr;
+        gap: var(--vscode-padding-md);
+    }
+
+    .vscode-project-filters {
+        padding: var(--vscode-padding-md);
+    }
+
+    .vscode-filter-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--vscode-padding-sm);
+    }
+
+    .vscode-demo-tabs {
+        flex-direction: column;
+    }
+
+    .vscode-project-modal-content {
+        width: 95vw;
+        margin: 20px;
+    }
+
+    .vscode-project-modal-header {
+        padding: 16px 20px;
+    }
+
+    .vscode-project-modal-body {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .vscode-project-title {
+        font-size: 2rem;
+    }
+
+    .vscode-tech-cloud {
+        gap: 4px;
+    }
+
+    .vscode-tech-item {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+
+    .vscode-project-card {
+        padding: var(--vscode-padding-md);
+    }
+}
+</style>
+
+<script>
+// Enhanced Projects Page JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+    initializeProjectsPage();
+});
+
+function initializeProjectsPage() {
+    loadProjects();
+    setupProjectFilters();
+    setupProjectModals();
+    setupDemoTabs();
+    generateTechCloud();
+}
+
+// Project data (normally would come from Hugo data files or API)
+const projectsData = {
+    featured: [
+        {
+            title: "Enterprise AI Assistant Platform",
+            type: "ai",
+            status: "active",
+            description: "Production-ready RAG workflow using Azure OpenAI and vector databases for enterprise knowledge management. Handles complex queries and provides contextual responses.",
+            technologies: ["Azure OpenAI", "Vector Databases", "Python", "React", "Azure Cognitive Search"],
+            github: "https://github.com/mjtpena/ai-assistant-platform",
+            demo: "https://demo.example.com",
+            featured: true
+        },
+        {
+            title: "Real-time Data Streaming Platform",
+            type: "data-engineering",
+            status: "active",
+            description: "Scalable real-time data processing system handling millions of events daily with automated scaling and monitoring.",
+            technologies: ["Apache Kafka", "Azure Event Hubs", "Azure Functions", "CosmosDB", "Power BI"],
+            github: "https://github.com/mjtpena/data-streaming-platform",
+            featured: true
+        },
+        {
+            title: "Blockchain Supply Chain Solution",
+            type: "blockchain",
+            status: "completed",
+            description: "Blockchain-based traceability system for food and pharmaceutical supply chains with smart contract integration.",
+            technologies: ["Ethereum", "Solidity", "Web3", "React", "Azure"],
+            github: "https://github.com/mjtpena/blockchain-supply-chain",
+            demo: "https://supply-chain-demo.example.com",
+            featured: true
+        }
+    ],
+    all: [
+        // Include featured projects plus additional ones
+        {
+            title: "Cloud Analytics Platform",
+            type: "data-engineering",
+            status: "archived",
+            description: "Comprehensive analytics platform using Azure services for business intelligence and reporting.",
+            technologies: ["Azure Synapse", "Power BI", "Azure Data Factory", "SQL Server"]
+        },
+        {
+            title: "Microservices Architecture",
+            type: "cloud",
+            status: "completed",
+            description: "Scalable microservices architecture with container orchestration and service mesh.",
+            technologies: ["Kubernetes", "Docker", "Azure", "Service Mesh"]
+        }
+    ]
+};
+
+function loadProjects() {
+    // Load featured projects
+    const featuredContainer = document.getElementById('featured-projects');
+    if (featuredContainer) {
+        featuredContainer.innerHTML = projectsData.featured.map(project => createProjectCard(project, true)).join('');
+    }
+
+    // Load all projects
+    const allContainer = document.getElementById('all-projects');
+    if (allContainer) {
+        const allProjects = [...projectsData.featured, ...projectsData.all];
+        allContainer.innerHTML = allProjects.map(project => createProjectCard(project, false)).join('');
+    }
+
+    // Update stats
+    updateProjectStats();
+}
+
+function createProjectCard(project, isFeatured) {
+    const statusClass = project.status.toLowerCase();
+    const typeIcon = getTypeIcon(project.type);
+
+    return `
+        <div class="vscode-project-card ${isFeatured ? 'featured' : ''}" data-project="${JSON.stringify(project).replace(/"/g, '&quot;')}">
+            <div class="vscode-project-header">
+                <div class="vscode-project-info">
+                    <h3>${project.title}</h3>
+                    <div class="vscode-project-type">${typeIcon} ${project.type.replace('-', ' ')}</div>
+                </div>
+                <div class="vscode-project-status ${statusClass}">${project.status}</div>
+            </div>
+            <div class="vscode-project-description">${project.description}</div>
+            <div class="vscode-project-technologies">
+                ${project.technologies.map(tech => `<span class="vscode-tech-tag">${tech}</span>`).join('')}
+            </div>
+            <div class="vscode-project-links">
+                ${project.github ? `<a href="${project.github}" class="vscode-project-link" target="_blank"><i class="codicon codicon-github"></i> Code</a>` : ''}
+                ${project.demo ? `<a href="${project.demo}" class="vscode-project-link" target="_blank"><i class="codicon codicon-preview"></i> Demo</a>` : ''}
+                <button class="vscode-project-link" onclick="showProjectDetails(this)"><i class="codicon codicon-info"></i> Details</button>
+            </div>
+        </div>
+    `;
+}
+
+function getTypeIcon(type) {
+    const icons = {
+        'ai': '🤖',
+        'data-engineering': '🔧',
+        'blockchain': '⛓️',
+        'cloud': '☁️',
+        'web': '🌐'
+    };
+    return icons[type] || '📁';
+}
+
+function updateProjectStats() {
+    const allProjects = [...projectsData.featured, ...projectsData.all];
+    const activeProjects = allProjects.filter(p => p.status === 'active').length;
+    const allTechnologies = new Set();
+
+    allProjects.forEach(project => {
+        project.technologies.forEach(tech => allTechnologies.add(tech));
+    });
+
+    document.getElementById('total-projects').textContent = allProjects.length;
+    document.getElementById('active-projects').textContent = activeProjects;
+    document.getElementById('tech-stack').textContent = allTechnologies.size;
+}
+
+function setupProjectFilters() {
+    document.querySelectorAll('.vscode-filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const filterType = this.dataset.filterType;
+            const filterValue = this.dataset.filterValue;
+
+            // Update active button
+            document.querySelectorAll(`[data-filter-type="${filterType}"]`).forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            // Filter projects
+            filterProjects();
+        });
+    });
+}
+
+function filterProjects() {
+    const statusFilter = document.querySelector('[data-filter-type="status"].active').dataset.filterValue;
+    const typeFilter = document.querySelector('[data-filter-type="type"].active').dataset.filterValue;
+
+    const allProjects = [...projectsData.featured, ...projectsData.all];
+    const filtered = allProjects.filter(project => {
+        const matchesStatus = statusFilter === 'all' || project.status === statusFilter;
+        const matchesType = typeFilter === 'all' || project.type === typeFilter;
+        return matchesStatus && matchesType;
+    });
+
+    const container = document.getElementById('all-projects');
+    container.innerHTML = filtered.map(project => createProjectCard(project, false)).join('');
+}
+
+function setupProjectModals() {
+    // Close modal event
+    document.getElementById('close-project-modal').addEventListener('click', function() {
+        document.getElementById('project-modal').style.display = 'none';
+    });
+
+    // Close on backdrop click
+    document.getElementById('project-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            this.style.display = 'none';
+        }
+    });
+}
+
+function showProjectDetails(button) {
+    const card = button.closest('.vscode-project-card');
+    const projectData = JSON.parse(card.dataset.project.replace(/&quot;/g, '"'));
+
+    document.getElementById('modal-title').textContent = projectData.title;
+    document.getElementById('modal-body').innerHTML = `
+        <div class="vscode-project-detail">
+            <div class="vscode-detail-section">
+                <h4>Overview</h4>
+                <p>${projectData.description}</p>
+            </div>
+            <div class="vscode-detail-section">
+                <h4>Technology Stack</h4>
+                <div class="vscode-project-technologies">
+                    ${projectData.technologies.map(tech => `<span class="vscode-tech-tag">${tech}</span>`).join('')}
+                </div>
+            </div>
+            <div class="vscode-detail-section">
+                <h4>Status & Type</h4>
+                <p><strong>Status:</strong> ${projectData.status}</p>
+                <p><strong>Type:</strong> ${projectData.type.replace('-', ' ')}</p>
+            </div>
+            ${projectData.achievements ? `
+                <div class="vscode-detail-section">
+                    <h4>Key Achievements</h4>
+                    <ul>
+                        ${projectData.achievements.map(achievement => `<li>${achievement}</li>`).join('')}
+                    </ul>
+                </div>
+            ` : ''}
+        </div>
+    `;
+
+    document.getElementById('project-modal').style.display = 'flex';
+}
+
+function generateTechCloud() {
+    const allProjects = [...projectsData.featured, ...projectsData.all];
+    const techCount = {};
+
+    allProjects.forEach(project => {
+        project.technologies.forEach(tech => {
+            techCount[tech] = (techCount[tech] || 0) + 1;
+        });
+    });
+
+    const techCloud = document.getElementById('tech-cloud');
+    if (techCloud) {
+        techCloud.innerHTML = Object.entries(techCount)
+            .sort((a, b) => b[1] - a[1])
+            .map(([tech, count]) => `
+                <div class="vscode-tech-item" data-tech="${tech}">
+                    ${tech}
+                    <span class="vscode-tech-count">(${count})</span>
+                </div>
+            `).join('');
+    }
+}
+
+function setupDemoTabs() {
+    document.querySelectorAll('.vscode-demo-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.vscode-demo-tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+
+            const demoType = this.dataset.demo;
+            loadDemoContent(demoType);
+        });
+    });
+
+    // Load initial demo
+    loadDemoContent('data-pipeline');
+}
+
+function loadDemoContent(demoType) {
+    const content = document.getElementById('demo-content');
+    if (!content) return;
+
+    const demos = {
+        'data-pipeline': `
+            <div class="vscode-demo-pipeline">
+                <h3>Real-time Data Pipeline Simulator</h3>
+                <p>Simulate a real-time data processing pipeline with multiple data sources, transformation stages, and output destinations.</p>
+                <div class="vscode-pipeline-diagram">
+                    <div class="vscode-pipeline-stage">📊 Data Sources</div>
+                    <div class="vscode-pipeline-arrow">→</div>
+                    <div class="vscode-pipeline-stage">🔄 Processing</div>
+                    <div class="vscode-pipeline-arrow">→</div>
+                    <div class="vscode-pipeline-stage">💾 Storage</div>
+                </div>
+                <button class="vscode-demo-btn" onclick="startPipelineDemo()">Start Simulation</button>
+            </div>
+        `,
+        'ai-workflow': `
+            <div class="vscode-demo-ai">
+                <h3>AI Workflow Builder</h3>
+                <p>Build and visualize AI workflows including data preparation, model training, and deployment stages.</p>
+                <div class="vscode-workflow-builder">
+                    <div class="vscode-workflow-step">🔍 Data Collection</div>
+                    <div class="vscode-workflow-step">🧹 Data Cleaning</div>
+                    <div class="vscode-workflow-step">🤖 Model Training</div>
+                    <div class="vscode-workflow-step">📈 Evaluation</div>
+                    <div class="vscode-workflow-step">🚀 Deployment</div>
+                </div>
+                <button class="vscode-demo-btn" onclick="startAIDemo()">Build Workflow</button>
+            </div>
+        `,
+        'blockchain-explorer': `
+            <div class="vscode-demo-blockchain">
+                <h3>Blockchain Explorer</h3>
+                <p>Explore blockchain transactions, smart contracts, and network statistics in an interactive interface.</p>
+                <div class="vscode-blockchain-stats">
+                    <div class="vscode-stat-box">
+                        <div class="vscode-stat-value">1,234,567</div>
+                        <div class="vscode-stat-label">Total Blocks</div>
+                    </div>
+                    <div class="vscode-stat-box">
+                        <div class="vscode-stat-value">45,678</div>
+                        <div class="vscode-stat-label">Transactions</div>
+                    </div>
+                </div>
+                <button class="vscode-demo-btn" onclick="startBlockchainDemo()">Explore Chain</button>
+            </div>
+        `
+    };
+
+    content.innerHTML = demos[demoType] || '<p>Demo content loading...</p>';
+}
+
+// Demo functions (placeholders - would integrate with actual interactive demos)
+function startPipelineDemo() {
+    alert('Data Pipeline Demo would start here - this would integrate with the data streaming dashboard feature');
+}
+
+function startAIDemo() {
+    alert('AI Workflow Demo would start here - this would integrate with the AI assistant feature');
+}
+
+function startBlockchainDemo() {
+    alert('Blockchain Explorer Demo would start here - this would show interactive blockchain visualization');
+}
+</script>
+{{ end }}

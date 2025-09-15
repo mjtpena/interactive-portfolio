@@ -1,0 +1,779 @@
+/**
+ * Portfolio Blog Enhancement Styles
+ * Enhanced blog navigation and portfolio integration within VS Code interface
+ * Created for Michael John Peña's Interactive Portfolio
+ */
+
+/* Portfolio Section Styling */
+.vscode-portfolio-section {
+    border-bottom: 1px solid var(--vscode-border);
+    margin-bottom: var(--vscode-padding-md);
+}
+
+.vscode-section-header {
+    display: flex;
+    align-items: center;
+    gap: var(--vscode-padding-sm);
+    padding: var(--vscode-padding-sm);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--vscode-text-secondary);
+    text-transform: uppercase;
+    background: var(--vscode-bg-secondary);
+    border-radius: var(--vscode-radius);
+    transition: background-color 0.1s ease;
+    user-select: none;
+}
+
+.vscode-section-header:hover {
+    background: var(--vscode-bg-hover);
+}
+
+.vscode-expand-icon {
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+.vscode-section-title {
+    flex: 1;
+    font-family: var(--vscode-font-ui);
+}
+
+.vscode-section-count {
+    color: var(--vscode-text-muted);
+    font-size: 10px;
+}
+
+.vscode-section-content {
+    padding: var(--vscode-padding-md) var(--vscode-padding-sm);
+    display: block;
+}
+
+/* Blog Controls */
+.vscode-blog-controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vscode-padding-sm);
+    margin-bottom: var(--vscode-padding-md);
+}
+
+.vscode-search-input,
+.vscode-filter-select,
+.vscode-sort-select {
+    width: 100%;
+    padding: 6px var(--vscode-padding-sm);
+    background: var(--vscode-bg-primary);
+    border: 1px solid var(--vscode-border);
+    border-radius: var(--vscode-radius);
+    color: var(--vscode-text-primary);
+    font-size: 12px;
+    font-family: var(--vscode-font-ui);
+    outline: none;
+    transition: border-color 0.1s ease;
+}
+
+.vscode-search-input:focus,
+.vscode-filter-select:focus,
+.vscode-sort-select:focus {
+    border-color: var(--vscode-accent-blue);
+}
+
+.vscode-search-input::placeholder {
+    color: var(--vscode-text-muted);
+}
+
+/* Blog Posts List */
+.vscode-blog-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.vscode-blog-item {
+    padding: var(--vscode-padding-sm);
+    margin-bottom: var(--vscode-padding-sm);
+    background: var(--vscode-bg-primary);
+    border: 1px solid var(--vscode-border);
+    border-radius: var(--vscode-radius);
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.vscode-blog-item:hover {
+    background: var(--vscode-bg-hover);
+    border-color: var(--vscode-accent-blue);
+    transform: translateX(2px);
+}
+
+.vscode-blog-header {
+    display: flex;
+    align-items: center;
+    gap: var(--vscode-padding-sm);
+    margin-bottom: 4px;
+}
+
+.vscode-blog-title {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--vscode-text-primary);
+    line-height: 1.3;
+}
+
+.vscode-featured-badge {
+    font-size: 10px;
+}
+
+.vscode-blog-meta {
+    display: flex;
+    gap: var(--vscode-padding-sm);
+    margin-bottom: 4px;
+    font-size: 10px;
+    color: var(--vscode-text-muted);
+}
+
+.vscode-blog-date,
+.vscode-blog-category,
+.vscode-blog-readtime {
+    padding: 2px 4px;
+    background: var(--vscode-bg-secondary);
+    border-radius: 2px;
+}
+
+.vscode-blog-excerpt {
+    font-size: 11px;
+    color: var(--vscode-text-secondary);
+    line-height: 1.4;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.vscode-blog-tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.vscode-tag {
+    font-size: 9px;
+    padding: 2px 4px;
+    background: var(--vscode-accent-blue);
+    color: white;
+    border-radius: 2px;
+    opacity: 0.8;
+}
+
+/* Portfolio Quick Stats */
+.vscode-portfolio-quick-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--vscode-padding-sm);
+    margin-bottom: var(--vscode-padding-md);
+}
+
+.vscode-stat-item {
+    text-align: center;
+    padding: var(--vscode-padding-sm);
+    background: var(--vscode-bg-secondary);
+    border-radius: var(--vscode-radius);
+}
+
+.vscode-stat-value {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--vscode-accent-blue);
+    font-family: var(--vscode-font-code);
+    line-height: 1;
+}
+
+.vscode-stat-label {
+    font-size: 9px;
+    color: var(--vscode-text-muted);
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+/* Portfolio Actions */
+.vscode-portfolio-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vscode-padding-sm);
+}
+
+.vscode-action-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--vscode-padding-sm);
+    padding: var(--vscode-padding-sm);
+    background: var(--vscode-bg-primary);
+    border: 1px solid var(--vscode-border);
+    border-radius: var(--vscode-radius);
+    color: var(--vscode-text-primary);
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.1s ease;
+    text-align: left;
+}
+
+.vscode-action-btn:hover {
+    background: var(--vscode-bg-hover);
+    border-color: var(--vscode-accent-blue);
+    color: var(--vscode-accent-blue);
+}
+
+.vscode-action-btn i {
+    color: var(--vscode-accent-blue);
+}
+
+/* Project Filters */
+.vscode-project-filters {
+    display: flex;
+    gap: 4px;
+    margin-bottom: var(--vscode-padding-md);
+}
+
+.vscode-filter-btn {
+    padding: 4px 8px;
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: var(--vscode-radius);
+    color: var(--vscode-text-secondary);
+    cursor: pointer;
+    font-size: 10px;
+    transition: all 0.1s ease;
+}
+
+.vscode-filter-btn:hover,
+.vscode-filter-btn.active {
+    background: var(--vscode-accent-blue);
+    color: white;
+    border-color: var(--vscode-accent-blue);
+}
+
+/* Projects List */
+.vscode-projects-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.vscode-project-item {
+    padding: var(--vscode-padding-sm);
+    margin-bottom: var(--vscode-padding-sm);
+    background: var(--vscode-bg-primary);
+    border: 1px solid var(--vscode-border);
+    border-radius: var(--vscode-radius);
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.vscode-project-item:hover {
+    background: var(--vscode-bg-hover);
+    border-color: var(--vscode-accent-orange);
+    transform: translateX(2px);
+}
+
+.vscode-project-header {
+    display: flex;
+    align-items: center;
+    gap: var(--vscode-padding-sm);
+    margin-bottom: 4px;
+}
+
+.vscode-project-title {
+    flex: 1;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--vscode-text-primary);
+    line-height: 1.3;
+}
+
+.vscode-project-status {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.vscode-project-status.active {
+    background: var(--vscode-accent-green);
+    color: white;
+}
+
+.vscode-project-status.completed {
+    background: var(--vscode-accent-blue);
+    color: white;
+}
+
+.vscode-project-status.archived {
+    background: var(--vscode-text-muted);
+    color: white;
+}
+
+.vscode-project-description {
+    font-size: 11px;
+    color: var(--vscode-text-secondary);
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.vscode-project-tech {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+}
+
+.vscode-tech-tag {
+    font-size: 9px;
+    padding: 1px 4px;
+    background: var(--vscode-accent-orange);
+    color: white;
+    border-radius: 2px;
+    opacity: 0.9;
+}
+
+/* Resume Overlay */
+.portfolio-resume-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1004;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.portfolio-resume-content {
+    background: var(--vscode-bg-secondary);
+    border-radius: 12px;
+    width: 800px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.portfolio-resume-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    background: var(--vscode-bg-tertiary);
+    border-bottom: 1px solid var(--vscode-border);
+}
+
+.portfolio-resume-header h2 {
+    margin: 0;
+    color: var(--vscode-text-primary);
+    font-size: 20px;
+}
+
+.portfolio-resume-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.portfolio-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.portfolio-btn.primary {
+    background: var(--vscode-accent-blue);
+    color: white;
+}
+
+.portfolio-btn.primary:hover {
+    background: var(--vscode-accent-blue-hover);
+    transform: translateY(-1px);
+}
+
+.portfolio-resume-body {
+    padding: 24px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.vscode-resume-section {
+    margin-bottom: 24px;
+}
+
+.vscode-resume-section h3 {
+    color: var(--vscode-accent-blue);
+    font-size: 16px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--vscode-border);
+    padding-bottom: 4px;
+}
+
+.vscode-experience-item {
+    margin-bottom: 16px;
+}
+
+.vscode-exp-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vscode-text-primary);
+}
+
+.vscode-exp-company {
+    font-size: 13px;
+    color: var(--vscode-accent-orange);
+    font-weight: 500;
+}
+
+.vscode-exp-period {
+    font-size: 11px;
+    color: var(--vscode-text-muted);
+    margin-bottom: 8px;
+}
+
+/* Contact Overlay */
+.portfolio-contact-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1004;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.portfolio-contact-content {
+    background: var(--vscode-bg-secondary);
+    border-radius: 12px;
+    width: 500px;
+    max-width: 90vw;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.portfolio-contact-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    background: var(--vscode-bg-tertiary);
+    border-bottom: 1px solid var(--vscode-border);
+    border-radius: 12px 12px 0 0;
+}
+
+.portfolio-contact-header h2 {
+    margin: 0;
+    color: var(--vscode-text-primary);
+    font-size: 18px;
+}
+
+.portfolio-contact-body {
+    padding: 24px;
+}
+
+.portfolio-contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.portfolio-contact-method {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--vscode-bg-primary);
+    border: 1px solid var(--vscode-border);
+    border-radius: 8px;
+    color: var(--vscode-text-primary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.portfolio-contact-method:hover {
+    background: var(--vscode-bg-hover);
+    border-color: var(--vscode-accent-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 122, 204, 0.2);
+}
+
+.portfolio-contact-method i {
+    font-size: 18px;
+    color: var(--vscode-accent-blue);
+}
+
+/* Timeline Overlay */
+.portfolio-timeline-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1004;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.portfolio-timeline-content {
+    background: var(--vscode-bg-secondary);
+    border-radius: 12px;
+    width: 900px;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.portfolio-timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    background: var(--vscode-bg-tertiary);
+    border-bottom: 1px solid var(--vscode-border);
+}
+
+.portfolio-timeline-header h2 {
+    margin: 0;
+    color: var(--vscode-text-primary);
+    font-size: 20px;
+}
+
+.portfolio-timeline {
+    padding: 32px;
+    max-height: 70vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.portfolio-timeline::before {
+    content: '';
+    position: absolute;
+    left: 60px;
+    top: 32px;
+    bottom: 32px;
+    width: 2px;
+    background: var(--vscode-border);
+}
+
+.portfolio-timeline-item {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+    position: relative;
+}
+
+.portfolio-timeline-marker {
+    width: 120px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.portfolio-timeline-year {
+    display: inline-block;
+    background: var(--vscode-accent-blue);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--vscode-font-code);
+    position: relative;
+    z-index: 2;
+}
+
+.portfolio-timeline-content {
+    flex: 1;
+    padding-top: 4px;
+}
+
+.portfolio-timeline-content h3 {
+    margin: 0 0 8px;
+    color: var(--vscode-text-primary);
+    font-size: 16px;
+}
+
+.portfolio-timeline-content p {
+    margin: 0;
+    color: var(--vscode-text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.portfolio-timeline-item.career .portfolio-timeline-year {
+    background: var(--vscode-accent-green);
+}
+
+.portfolio-timeline-item.speaking .portfolio-timeline-year {
+    background: var(--vscode-accent-orange);
+}
+
+.portfolio-timeline-item.recognition .portfolio-timeline-year {
+    background: var(--vscode-accent-purple);
+}
+
+.portfolio-timeline-item.blog .portfolio-timeline-year {
+    background: var(--vscode-accent-blue);
+}
+
+/* Close Button */
+.portfolio-close-btn {
+    background: none;
+    border: none;
+    color: var(--vscode-text-muted);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.1s ease;
+    font-size: 16px;
+}
+
+.portfolio-close-btn:hover {
+    background: var(--vscode-bg-hover);
+    color: var(--vscode-text-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .vscode-portfolio-quick-stats {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .vscode-stat-value {
+        font-size: 16px;
+    }
+
+    .vscode-blog-controls {
+        gap: 8px;
+    }
+
+    .vscode-project-filters {
+        flex-wrap: wrap;
+    }
+
+    .portfolio-resume-content,
+    .portfolio-contact-content,
+    .portfolio-timeline-content {
+        width: 95vw;
+        margin: 20px;
+    }
+
+    .portfolio-timeline::before {
+        left: 40px;
+    }
+
+    .portfolio-timeline-marker {
+        width: 80px;
+    }
+
+    .portfolio-timeline-year {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .vscode-blog-meta {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .vscode-project-tech {
+        margin-top: 6px;
+    }
+
+    .portfolio-resume-header,
+    .portfolio-contact-header,
+    .portfolio-timeline-header {
+        padding: 16px;
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .portfolio-resume-body,
+    .portfolio-contact-body {
+        padding: 16px;
+    }
+
+    .portfolio-timeline {
+        padding: 16px;
+    }
+
+    .portfolio-timeline-item {
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+
+    .portfolio-timeline-marker {
+        width: 100%;
+        text-align: left;
+    }
+
+    .portfolio-timeline::before {
+        display: none;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Scrollbar Styling */
+.vscode-blog-list::-webkit-scrollbar,
+.vscode-projects-list::-webkit-scrollbar,
+.portfolio-resume-body::-webkit-scrollbar,
+.portfolio-timeline::-webkit-scrollbar {
+    width: 6px;
+}
+
+.vscode-blog-list::-webkit-scrollbar-track,
+.vscode-projects-list::-webkit-scrollbar-track,
+.portfolio-resume-body::-webkit-scrollbar-track,
+.portfolio-timeline::-webkit-scrollbar-track {
+    background: var(--vscode-bg-secondary);
+}
+
+.vscode-blog-list::-webkit-scrollbar-thumb,
+.vscode-projects-list::-webkit-scrollbar-thumb,
+.portfolio-resume-body::-webkit-scrollbar-thumb,
+.portfolio-timeline::-webkit-scrollbar-thumb {
+    background: var(--vscode-border);
+    border-radius: 3px;
+}
+
+.vscode-blog-list::-webkit-scrollbar-thumb:hover,
+.vscode-projects-list::-webkit-scrollbar-thumb:hover,
+.portfolio-resume-body::-webkit-scrollbar-thumb:hover,
+.portfolio-timeline::-webkit-scrollbar-thumb:hover {
+    background: var(--vscode-text-muted);
+}

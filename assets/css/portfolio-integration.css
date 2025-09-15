@@ -1,0 +1,662 @@
+/**
+ * Portfolio Integration Styles
+ * Global navigation, transitions, and feature coordination
+ * Created for Michael John Peña's Interactive Portfolio
+ */
+
+/* Navigation Trigger */
+.portfolio-nav-trigger {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+}
+
+.portfolio-nav-btn {
+    width: 50px;
+    height: 50px;
+    background: var(--vscode-accent-blue);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 4px 12px rgba(0, 122, 204, 0.3);
+    transition: all 0.3s ease;
+}
+
+.portfolio-nav-btn:hover {
+    background: var(--vscode-accent-blue-hover);
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0, 122, 204, 0.4);
+}
+
+.portfolio-nav-btn:active {
+    transform: scale(0.95);
+}
+
+/* Navigation Overlay */
+.portfolio-nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.portfolio-nav-overlay.active {
+    opacity: 1;
+}
+
+.portfolio-nav-menu {
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: 12px;
+    width: 500px;
+    max-width: 90vw;
+    max-height: 80vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9) translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.portfolio-nav-overlay.active .portfolio-nav-menu {
+    transform: scale(1) translateY(0);
+}
+
+.portfolio-nav-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: var(--vscode-bg-tertiary);
+    border-bottom: 1px solid var(--vscode-border);
+}
+
+.portfolio-nav-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--vscode-text-primary);
+}
+
+.portfolio-nav-close {
+    background: none;
+    border: none;
+    color: var(--vscode-text-muted);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.1s ease;
+}
+
+.portfolio-nav-close:hover {
+    background: var(--vscode-bg-hover);
+    color: var(--vscode-text-primary);
+}
+
+/* Navigation Items */
+.portfolio-nav-items {
+    padding: 16px 0;
+}
+
+.portfolio-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    border-left: 4px solid transparent;
+}
+
+.portfolio-nav-item:hover {
+    background: var(--vscode-bg-hover);
+    border-left-color: var(--vscode-accent-blue);
+}
+
+.portfolio-nav-item i {
+    font-size: 24px;
+    color: var(--vscode-accent-blue);
+    width: 32px;
+    text-align: center;
+}
+
+.portfolio-nav-item-content {
+    flex: 1;
+}
+
+.portfolio-nav-item-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--vscode-text-primary);
+    margin-bottom: 4px;
+}
+
+.portfolio-nav-item-desc {
+    font-size: 13px;
+    color: var(--vscode-text-muted);
+    line-height: 1.4;
+}
+
+/* Navigation Footer */
+.portfolio-nav-footer {
+    padding: 16px 24px;
+    background: var(--vscode-bg-primary);
+    border-top: 1px solid var(--vscode-border);
+}
+
+.portfolio-session-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.portfolio-session-stat {
+    text-align: center;
+}
+
+.portfolio-stat-value {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--vscode-accent-green);
+    font-family: var(--vscode-font-code);
+}
+
+.portfolio-stat-label {
+    font-size: 11px;
+    color: var(--vscode-text-muted);
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+/* Transition Overlay */
+.portfolio-transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--vscode-bg-primary);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.portfolio-transition-overlay.active {
+    opacity: 1;
+}
+
+.portfolio-transition-content {
+    text-align: center;
+    color: var(--vscode-text-primary);
+}
+
+.portfolio-loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid var(--vscode-bg-tertiary);
+    border-top: 4px solid var(--vscode-accent-blue);
+    border-radius: 50%;
+    margin: 0 auto 24px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.portfolio-transition-text {
+    font-size: 16px;
+    color: var(--vscode-text-secondary);
+}
+
+/* Global Achievement Notification */
+.portfolio-achievement-notification {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: var(--vscode-accent-green);
+    color: white;
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+    z-index: 1002;
+    animation: slideInFromRight 0.4s ease-out;
+}
+
+@keyframes slideInFromRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+.portfolio-achievement-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.portfolio-achievement-icon {
+    font-size: 24px;
+}
+
+.portfolio-achievement-title {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-bottom: 2px;
+}
+
+.portfolio-achievement-name {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.portfolio-achievement-points {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+/* Onboarding Overlay */
+.portfolio-onboarding-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1003;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.portfolio-onboarding-content {
+    background: var(--vscode-bg-secondary);
+    border-radius: 16px;
+    width: 700px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+.portfolio-onboarding-header {
+    padding: 32px 32px 24px;
+    text-align: center;
+    background: var(--vscode-bg-tertiary);
+    border-radius: 16px 16px 0 0;
+}
+
+.portfolio-onboarding-header h2 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    color: var(--vscode-text-primary);
+}
+
+.portfolio-onboarding-header p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--vscode-text-secondary);
+    line-height: 1.5;
+}
+
+.portfolio-onboarding-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 32px;
+}
+
+.portfolio-onboarding-feature {
+    text-align: center;
+    padding: 24px;
+    background: var(--vscode-bg-primary);
+    border-radius: 12px;
+    border: 1px solid var(--vscode-border);
+}
+
+.portfolio-onboarding-feature-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.portfolio-onboarding-feature h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: var(--vscode-text-primary);
+}
+
+.portfolio-onboarding-feature p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--vscode-text-muted);
+    line-height: 1.4;
+}
+
+.portfolio-onboarding-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    padding: 0 32px 24px;
+}
+
+.portfolio-onboarding-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 160px;
+}
+
+.portfolio-onboarding-btn.primary {
+    background: var(--vscode-accent-blue);
+    color: white;
+}
+
+.portfolio-onboarding-btn.primary:hover {
+    background: var(--vscode-accent-blue-hover);
+    transform: translateY(-1px);
+}
+
+.portfolio-onboarding-btn.secondary {
+    background: var(--vscode-bg-primary);
+    color: var(--vscode-text-primary);
+    border: 1px solid var(--vscode-border);
+}
+
+.portfolio-onboarding-btn.secondary:hover {
+    background: var(--vscode-bg-hover);
+    border-color: var(--vscode-accent-blue);
+}
+
+.portfolio-onboarding-tips {
+    padding: 16px 32px 32px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--vscode-text-muted);
+    background: var(--vscode-bg-primary);
+    border-radius: 0 0 16px 16px;
+}
+
+.portfolio-onboarding-tips kbd {
+    background: var(--vscode-bg-tertiary);
+    border: 1px solid var(--vscode-border);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-family: var(--vscode-font-code);
+}
+
+/* Tour Message */
+.portfolio-tour-message {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--vscode-accent-blue);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 122, 204, 0.4);
+    z-index: 1002;
+    max-width: 400px;
+    text-align: center;
+    display: none;
+}
+
+.portfolio-tour-step {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-bottom: 4px;
+}
+
+.portfolio-tour-text {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.portfolio-tour-progress {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.portfolio-tour-progress-bar {
+    height: 100%;
+    background: white;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .portfolio-nav-trigger {
+        top: 15px;
+        right: 15px;
+    }
+
+    .portfolio-nav-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 16px;
+    }
+
+    .portfolio-nav-menu {
+        width: 95vw;
+        margin: 20px;
+    }
+
+    .portfolio-nav-header {
+        padding: 16px 20px;
+    }
+
+    .portfolio-nav-header h3 {
+        font-size: 16px;
+    }
+
+    .portfolio-nav-item {
+        padding: 12px 20px;
+    }
+
+    .portfolio-nav-item i {
+        font-size: 20px;
+        width: 28px;
+    }
+
+    .portfolio-nav-item-title {
+        font-size: 14px;
+    }
+
+    .portfolio-nav-item-desc {
+        font-size: 12px;
+    }
+
+    .portfolio-onboarding-content {
+        width: 95vw;
+        margin: 20px;
+    }
+
+    .portfolio-onboarding-header {
+        padding: 24px 24px 20px;
+    }
+
+    .portfolio-onboarding-header h2 {
+        font-size: 24px;
+    }
+
+    .portfolio-onboarding-features {
+        grid-template-columns: 1fr;
+        padding: 24px;
+    }
+
+    .portfolio-onboarding-feature {
+        padding: 20px;
+    }
+
+    .portfolio-onboarding-actions {
+        flex-direction: column;
+        padding: 0 24px 20px;
+    }
+
+    .portfolio-onboarding-tips {
+        padding: 12px 24px 24px;
+    }
+
+    .portfolio-tour-message {
+        left: 10px;
+        right: 10px;
+        transform: none;
+        max-width: none;
+    }
+
+    .portfolio-achievement-notification {
+        left: 10px;
+        right: 10px;
+        top: 70px;
+    }
+}
+
+@media (max-width: 480px) {
+    .portfolio-nav-header h3 {
+        font-size: 14px;
+    }
+
+    .portfolio-session-info {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .portfolio-stat-value {
+        font-size: 16px;
+    }
+
+    .portfolio-onboarding-header h2 {
+        font-size: 20px;
+    }
+
+    .portfolio-onboarding-header p {
+        font-size: 14px;
+    }
+
+    .portfolio-onboarding-feature-icon {
+        font-size: 36px;
+    }
+
+    .portfolio-onboarding-feature h3 {
+        font-size: 16px;
+    }
+
+    .portfolio-loading-spinner {
+        width: 40px;
+        height: 40px;
+        margin: 0 auto 16px;
+    }
+
+    .portfolio-transition-text {
+        font-size: 14px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .portfolio-loading-spinner {
+        animation: none;
+        border: 4px solid var(--vscode-accent-blue);
+        border-radius: 50%;
+    }
+}
+
+/* Focus indicators */
+.portfolio-nav-btn:focus,
+.portfolio-nav-close:focus,
+.portfolio-nav-item:focus,
+.portfolio-onboarding-btn:focus {
+    outline: 2px solid var(--vscode-accent-blue);
+    outline-offset: 2px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .portfolio-nav-menu,
+    .portfolio-onboarding-content {
+        border-width: 2px;
+    }
+
+    .portfolio-nav-item {
+        border-left-width: 6px;
+    }
+
+    .portfolio-achievement-notification,
+    .portfolio-tour-message {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Dark mode enhancements */
+@media (prefers-color-scheme: dark) {
+    .portfolio-nav-overlay {
+        background: rgba(0, 0, 0, 0.9);
+    }
+
+    .portfolio-onboarding-overlay {
+        background: rgba(0, 0, 0, 0.95);
+    }
+}
+
+/* Print styles */
+@media print {
+    .portfolio-nav-trigger,
+    .portfolio-nav-overlay,
+    .portfolio-transition-overlay,
+    .portfolio-achievement-notification,
+    .portfolio-onboarding-overlay,
+    .portfolio-tour-message {
+        display: none !important;
+    }
+}

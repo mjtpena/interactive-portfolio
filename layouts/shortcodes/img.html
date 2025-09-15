@@ -1,0 +1,42 @@
+{{/* Responsive image shortcode with modern formats and lazy loading */}}
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $class := .Get "class" | default "" -}}
+
+{{- if $src -}}
+  {{- $image := resources.Get $src -}}
+  {{- if $image -}}
+    {{/* Generate responsive sizes */}}
+    {{- $webp := $image.Resize "800x webp q85" -}}
+    {{- $webp_sm := $image.Resize "400x webp q85" -}}
+    {{- $fallback := $image.Resize "800x jpg q85" -}}
+    {{- $fallback_sm := $image.Resize "400x jpg q85" -}}
+
+    <figure{{if $class}} class="{{ $class }}"{{end}}>
+      <picture>
+        <source
+          media="(max-width: 600px)"
+          srcset="{{ $webp_sm.RelPermalink }}"
+          type="image/webp">
+        <source
+          srcset="{{ $webp.RelPermalink }}"
+          type="image/webp">
+        <source
+          media="(max-width: 600px)"
+          srcset="{{ $fallback_sm.RelPermalink }}">
+        <img
+          src="{{ $fallback.RelPermalink }}"
+          alt="{{ $alt }}"
+          loading="lazy"
+          decoding="async"
+          width="{{ $image.Width }}"
+          height="{{ $image.Height }}">
+      </picture>
+      {{- if $caption -}}<figcaption>{{ $caption | markdownify }}</figcaption>{{- end -}}
+    </figure>
+  {{- else -}}
+    {{/* Fallback for external images */}}
+    <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" decoding="async"{{if $class}} class="{{ $class }}"{{end}}>
+  {{- end -}}
+{{- end -}}

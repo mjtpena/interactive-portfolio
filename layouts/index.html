@@ -1,0 +1,334 @@
+{{ define "main" }}
+<div class="vscode-readme">
+    {{/* VS Code-style README content */}}
+    <div class="vscode-file-header">
+        <span class="vscode-file-icon">📄</span>
+        <span class="vscode-file-name">README.md</span>
+        <span class="vscode-file-modified">● Modified</span>
+    </div>
+
+    {{/* Profile section as code comment block */}}
+    <div class="vscode-comment-block">
+        <div class="vscode-line-number">1</div>
+        <div class="vscode-code-line">
+            <span class="token comment">/**</span>
+        </div>
+    </div>
+    <div class="vscode-comment-block">
+        <div class="vscode-line-number">2</div>
+        <div class="vscode-code-line">
+            <span class="token comment"> * @name {{ site.Params.author }}</span>
+        </div>
+    </div>
+    <div class="vscode-comment-block">
+        <div class="vscode-line-number">3</div>
+        <div class="vscode-code-line">
+            <span class="token comment"> * @role Technologist & Data Engineering Expert</span>
+        </div>
+    </div>
+    <div class="vscode-comment-block">
+        <div class="vscode-line-number">4</div>
+        <div class="vscode-code-line">
+            <span class="token comment"> * @description {{ site.Params.description }}</span>
+        </div>
+    </div>
+    <div class="vscode-comment-block">
+        <div class="vscode-line-number">5</div>
+        <div class="vscode-code-line">
+            <span class="token comment"> */</span>
+        </div>
+    </div>
+
+    {{/* Profile Image as ASCII art comment */}}
+    <div class="vscode-profile-section">
+        <div class="vscode-profile-image">
+            <img src="{{ site.Params.profileMode.imageUrl }}" alt="{{ site.Params.author }}" class="vscode-avatar" />
+        </div>
+        <div class="vscode-profile-info">
+            <h1 class="vscode-profile-name"># {{ site.Params.author }}</h1>
+            <p class="vscode-profile-title">## {{ site.Params.profileMode.subtitle }}</p>
+        </div>
+    </div>
+
+    {{/* Code-style navigation */}}
+    <div class="vscode-code-block">
+        <div class="vscode-line-number">7</div>
+        <div class="vscode-code-line">
+            <span class="token keyword">const</span> <span class="token variable">navigation</span> <span class="token operator">=</span> <span class="token punctuation">{</span>
+        </div>
+    </div>
+
+    {{ range $index, $button := site.Params.profileMode.buttons }}
+    <div class="vscode-code-block">
+        <div class="vscode-line-number">{{ add 8 $index }}</div>
+        <div class="vscode-code-line">
+            <span class="vscode-indent">  </span><span class="token property">"{{ .name }}"</span><span class="token punctuation">:</span> <span class="token string">"<a href="{{ .url }}" class="vscode-nav-link">{{ .url }}</a>"</span><span class="token punctuation">,</span>
+        </div>
+    </div>
+    {{ end }}
+
+    <div class="vscode-code-block">
+        <div class="vscode-line-number">{{ add 10 (len site.Params.profileMode.buttons) }}</div>
+        <div class="vscode-code-line">
+            <span class="token punctuation">};</span>
+        </div>
+    </div>
+
+    {{/* Social links as an array */}}
+    <div class="vscode-code-block">
+        <div class="vscode-line-number">{{ add 12 (len site.Params.profileMode.buttons) }}</div>
+        <div class="vscode-code-line">
+            <span class="token keyword">const</span> <span class="token variable">socialLinks</span> <span class="token operator">=</span> <span class="token punctuation">[</span>
+        </div>
+    </div>
+
+    {{ range $index, $social := site.Params.socialIcons }}
+    <div class="vscode-code-block">
+        <div class="vscode-line-number">{{ add 13 (add (len site.Params.profileMode.buttons) $index) }}</div>
+        <div class="vscode-code-line">
+            <span class="vscode-indent">  </span><span class="token punctuation">{</span> <span class="token property">platform</span><span class="token punctuation">:</span> <span class="token string">"{{ .name }}"</span><span class="token punctuation">,</span> <span class="token property">url</span><span class="token punctuation">:</span> <span class="token string">"<a href="{{ .url }}" target="_blank" class="vscode-social-link" title="{{ .name }}">{{ .url }}</a>"</span> <span class="token punctuation">}</span>{{ if ne (add $index 1) (len site.Params.socialIcons) }}<span class="token punctuation">,</span>{{ end }}
+        </div>
+    </div>
+    {{ end }}
+
+    <div class="vscode-code-block">
+        <div class="vscode-line-number">{{ add 13 (add (len site.Params.profileMode.buttons) (len site.Params.socialIcons)) }}</div>
+        <div class="vscode-code-line">
+            <span class="token punctuation">];</span>
+        </div>
+    </div>
+
+    {{/* Recent posts as code */}}
+    <div class="vscode-section-header">
+        <h2 class="vscode-section-title">// Recent Blog Posts</h2>
+    </div>
+
+    {{ range first 5 (where site.Pages "Section" "blog") }}
+    <div class="vscode-post-item">
+        <div class="vscode-post-date">
+            <span class="token comment">// {{ .Date.Format "2006-01-02" }}</span>
+        </div>
+        <div class="vscode-post-title">
+            <span class="token keyword">export</span> <span class="token keyword">const</span> <span class="token variable">{{ replace (lower .Title) " " "_" }}</span> <span class="token operator">=</span> <span class="token string">"<a href="{{ .Permalink }}" class="vscode-post-link">{{ .Title }}</a>"</span><span class="token punctuation">;</span>
+        </div>
+        <div class="vscode-post-tags">
+            {{ if .Params.tags }}
+            <span class="token comment">// Tags: {{ delimit .Params.tags ", " }}</span>
+            {{ end }}
+        </div>
+    </div>
+    {{ end }}
+
+    {{/* Terminal-style footer */}}
+    <div class="vscode-terminal-section">
+        <div class="vscode-terminal-header">
+            <i class="codicon codicon-terminal"></i>
+            <span>Terminal</span>
+        </div>
+        <div class="vscode-terminal-content">
+            <div class="vscode-terminal-line">
+                <span class="vscode-terminal-prompt">michael@datachain:~$</span>
+                <span class="vscode-terminal-command">whoami</span>
+            </div>
+            <div class="vscode-terminal-output">{{ site.Params.author }} - Technologist & Data Engineering Expert</div>
+
+            <div class="vscode-terminal-line">
+                <span class="vscode-terminal-prompt">michael@datachain:~$</span>
+                <span class="vscode-terminal-command">cat skills.txt</span>
+            </div>
+            <div class="vscode-terminal-output">Applications Development | Data Engineering | Cloud Platforms</div>
+
+            <div class="vscode-terminal-line">
+                <span class="vscode-terminal-prompt">michael@datachain:~$</span>
+                <span class="vscode-terminal-command">echo $PASSION</span>
+            </div>
+            <div class="vscode-terminal-output">Emerging data technologies and innovative solutions</div>
+
+            <div class="vscode-terminal-line">
+                <span class="vscode-terminal-prompt">michael@datachain:~$</span>
+                <span class="vscode-terminal-cursor">▋</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* VS Code README-specific styles */
+.vscode-readme {
+    font-family: var(--vscode-font-code);
+    line-height: 1.6;
+    color: var(--vscode-text-primary);
+}
+
+.vscode-file-header {
+    display: flex;
+    align-items: center;
+    padding: var(--vscode-padding-sm) 0;
+    border-bottom: 1px solid var(--vscode-border);
+    margin-bottom: var(--vscode-padding-lg);
+    font-size: 12px;
+}
+
+.vscode-file-name {
+    margin-left: var(--vscode-padding-sm);
+    color: var(--vscode-text-white);
+    font-weight: 600;
+}
+
+.vscode-file-modified {
+    margin-left: auto;
+    color: var(--vscode-accent-orange);
+}
+
+.vscode-comment-block,
+.vscode-code-block {
+    display: flex;
+    margin: 2px 0;
+    font-family: var(--vscode-font-code);
+    font-size: 13px;
+}
+
+.vscode-line-number {
+    width: 40px;
+    text-align: right;
+    color: var(--vscode-text-muted);
+    font-size: 12px;
+    padding-right: var(--vscode-padding-sm);
+    user-select: none;
+}
+
+.vscode-code-line {
+    flex: 1;
+    padding-left: var(--vscode-padding-sm);
+}
+
+.vscode-indent {
+    color: transparent;
+}
+
+.vscode-profile-section {
+    display: flex;
+    align-items: center;
+    margin: var(--vscode-padding-xl) 0;
+    padding: var(--vscode-padding-lg);
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: var(--vscode-radius);
+}
+
+.vscode-profile-image {
+    margin-right: var(--vscode-padding-lg);
+}
+
+.vscode-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid var(--vscode-accent-blue);
+}
+
+.vscode-profile-name {
+    color: var(--vscode-syntax-keyword);
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.vscode-profile-title {
+    color: var(--vscode-syntax-function);
+    margin: var(--vscode-padding-sm) 0 0 0;
+    font-size: 1.1rem;
+}
+
+.vscode-nav-link,
+.vscode-social-link,
+.vscode-post-link {
+    color: var(--vscode-syntax-string);
+    text-decoration: none;
+    transition: color 0.1s ease;
+}
+
+.vscode-nav-link:hover,
+.vscode-social-link:hover,
+.vscode-post-link:hover {
+    color: var(--vscode-accent-orange);
+    text-decoration: underline;
+}
+
+.vscode-section-header {
+    margin: var(--vscode-padding-xl) 0 var(--vscode-padding-lg) 0;
+}
+
+.vscode-section-title {
+    color: var(--vscode-syntax-comment);
+    font-family: var(--vscode-font-code);
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.vscode-post-item {
+    margin: var(--vscode-padding-sm) 0;
+}
+
+.vscode-post-date,
+.vscode-post-tags {
+    font-size: 12px;
+    margin: 2px 0;
+}
+
+.vscode-terminal-section {
+    margin-top: var(--vscode-padding-xl);
+    background: var(--vscode-bg-secondary);
+    border: 1px solid var(--vscode-border);
+    border-radius: var(--vscode-radius);
+    overflow: hidden;
+}
+
+.vscode-terminal-header {
+    background: var(--vscode-bg-tertiary);
+    padding: var(--vscode-padding-sm) var(--vscode-padding-lg);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    color: var(--vscode-text-secondary);
+}
+
+.vscode-terminal-header i {
+    margin-right: var(--vscode-padding-sm);
+}
+
+.vscode-terminal-content {
+    padding: var(--vscode-padding-lg);
+    font-family: var(--vscode-font-code);
+    font-size: 13px;
+}
+
+.vscode-terminal-line {
+    margin: var(--vscode-padding-sm) 0;
+}
+
+.vscode-terminal-prompt {
+    color: var(--vscode-accent-green);
+    font-weight: 600;
+}
+
+.vscode-terminal-command {
+    color: var(--vscode-text-white);
+    margin-left: var(--vscode-padding-sm);
+}
+
+.vscode-terminal-output {
+    color: var(--vscode-text-secondary);
+    margin: 4px 0 var(--vscode-padding-sm) 0;
+}
+
+.vscode-terminal-cursor {
+    color: var(--vscode-text-white);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+</style>
+{{ end }}

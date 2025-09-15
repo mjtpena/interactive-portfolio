@@ -1,0 +1,299 @@
+skills:
+  technical:
+    - name: "Data Engineering"
+      level: "Expert"
+      icon: "database"
+      technologies:
+        - "Apache Kafka"
+        - "Azure Data Factory"
+        - "Apache Spark"
+        - "Databricks"
+        - "SQL Server"
+        - "PostgreSQL"
+    - name: "Cloud Platforms"
+      level: "Expert"
+      icon: "cloud"
+      technologies:
+        - "Microsoft Azure"
+        - "AWS"
+        - "Azure Functions"
+        - "Azure Cognitive Services"
+        - "Azure ML"
+    - name: "AI & Machine Learning"
+      level: "Advanced"
+      icon: "cpu"
+      technologies:
+        - "Azure OpenAI"
+        - "TensorFlow"
+        - "Python"
+        - "Vector Databases"
+        - "RAG Workflows"
+    - name: "Development"
+      level: "Expert"
+      icon: "code"
+      technologies:
+        - "C#/.NET"
+        - "Python"
+        - "JavaScript/TypeScript"
+        - "React/Next.js"
+        - "Rust"
+        - "Go"
+
+experience:
+  - title: "Data and AI Director"
+    company: "Playtime Solutions"
+    location: "Australia"
+    period: "2023 - Present"
+    type: "leadership"
+    description: "Leading data engineering and AI initiatives for enterprise solutions. Architecting scalable data pipelines and implementing AI-driven insights."
+    achievements:
+      - "Led migration of legacy data systems to modern cloud-native architecture"
+      - "Implemented enterprise AI solutions using Azure OpenAI and Cognitive Services"
+      - "Established data governance frameworks and best practices"
+      - "Built high-performing data engineering team"
+    technologies:
+      - "Azure"
+      - "Data Engineering"
+      - "AI/ML"
+      - "Leadership"
+      - "Architecture"
+
+  - title: "Principal Consultant"
+    company: "Datachain Consulting"
+    location: "Australia"
+    period: "2021 - 2023"
+    type: "consulting"
+    description: "Independent consulting practice specializing in blockchain, data engineering, and cloud solutions for various clients."
+    achievements:
+      - "Delivered blockchain solutions for supply chain traceability"
+      - "Architected real-time data processing systems"
+      - "Provided cloud migration strategies for enterprise clients"
+      - "Built decentralized applications (DApps) on Ethereum"
+    technologies:
+      - "Blockchain"
+      - "Ethereum"
+      - "Data Engineering"
+      - "Cloud Architecture"
+
+  - title: "Senior Data Engineer"
+    company: "Lumachain"
+    location: "Australia"
+    period: "2019 - 2021"
+    type: "engineering"
+    description: "Led data engineering initiatives for blockchain-based supply chain solutions, focusing on real-time data processing and analytics."
+    achievements:
+      - "Designed and implemented real-time data ingestion pipelines"
+      - "Built analytics dashboards for supply chain visibility"
+      - "Integrated blockchain data with traditional databases"
+      - "Optimized query performance for high-volume data processing"
+    technologies:
+      - "Apache Kafka"
+      - "Azure"
+      - "Blockchain"
+      - "Data Pipelines"
+
+education:
+  - degree: "Bachelor of Information Technology"
+    school: "Australian Catholic University"
+    period: "2010 - 2013"
+    description: "Focused on software development and database systems"
+
+certifications:
+  - name: "Microsoft Azure MVP"
+    issuer: "Microsoft"
+    date: "2020 - Present"
+    description: "Most Valuable Professional recognition for Azure contributions"
+    icon: "star-full"
+  - name: "Azure Solutions Architect Expert"
+    issuer: "Microsoft"
+    date: "2022"
+    icon: "verified"
+  - name: "Azure Data Engineer Associate"
+    issuer: "Microsoft"
+    date: "2021"
+    icon: "verified"
+
+publications:
+  - title: "Cloud Analytics with Microsoft Azure (2nd Edition)"
+    type: "book"
+    publisher: "Packt Publishing"
+    date: "2022"
+    description: "Comprehensive guide to building analytics solutions on Azure"
+    url: "https://www.packtpub.com/product/cloud-analytics-with-microsoft-azure-second-edition/9781800202436"
+    technologies:
+      - "Azure"
+      - "Analytics"
+      - "Data Engineering"
+
+  - title: "Azure Data Fundamentals"
+    type: "course"
+    publisher: "O'Reilly Media"
+    date: "2023"
+    description: "Comprehensive course content covering Azure data services"
+    technologies:
+      - "Azure"
+      - "Data"
+      - "Education"
+
+speaking:
+  upcoming:
+    - title: "Microsoft AI Tour Sydney"
+      date: "2024-11-01"
+      topics:
+        - "Developing a production-level RAG workflow"
+        - "Enterprise Ready Generative AI Architecture in Azure"
+      type: "conference"
+      url: "https://envision.microsoft.com/en-US/sessions"
+
+    - title: "Big Data Days 2024"
+      date: "2024-10-15"
+      topics:
+        - "Supercharging LLM/GenAI with Retrieval-Augmented Generation (RAG) and Vector Databases"
+        - "Panel Discussion: AI-Powered Digital Transformation"
+      type: "conference"
+      url: "https://events.bigdataframework.org/BigDataDays2024"
+
+  past:
+    - title: "Global Azure Bootcamp 2023 - Sydney"
+      date: "2023-05-20"
+      topic: "Azure OpenAI"
+      type: "bootcamp"
+      url: "https://www.youtube.com/live/Xy7hQ8iavts?si=GFcENZogcyPqMLTD&t=1750"
+
+    - title: "Global Azure Bootcamp 2023 - Philippines"
+      date: "2023-05-20"
+      topic: "Azure OpenAI"
+      type: "bootcamp"
+      url: "https://www.youtube.com/live/VsgWjppLB20?si=APgJ-t8s2jNLAXll&t=5262"
+
+    - title: "Introduction to Vector Databases and Azure Cognitive Search"
+      date: "2023-03-15"
+      topic: "Vector Databases"
+      type: "webinar"
+      url: "https://www.youtube.com/watch?v=itqfKL6U5Mo"
+
+projects:
+  featured:
+    - title: "Enterprise AI Assistant Platform"
+      description: "Built production-ready RAG workflow using Azure OpenAI and vector databases for enterprise knowledge management"
+      technologies:
+        - "Azure OpenAI"
+        - "Vector Databases"
+        - "Python"
+        - "React"
+        - "Azure Cognitive Search"
+      status: "active"
+      type: "ai"
+
+    - title: "Real-time Data Streaming Platform"
+      description: "Architected scalable real-time data processing system handling millions of events daily"
+      technologies:
+        - "Apache Kafka"
+        - "Azure Event Hubs"
+        - "Azure Functions"
+        - "CosmosDB"
+        - "Power BI"
+      status: "active"
+      type: "data-engineering"
+
+    - title: "Blockchain Supply Chain Solution"
+      description: "Developed blockchain-based traceability system for food and pharmaceutical supply chains"
+      technologies:
+        - "Ethereum"
+        - "Solidity"
+        - "Web3"
+        - "React"
+        - "Azure"
+      status: "completed"
+      type: "blockchain"
+
+  archived:
+    - title: "Cloud Analytics Platform"
+      description: "Built comprehensive analytics platform using Azure services for business intelligence"
+      technologies:
+        - "Azure Synapse"
+        - "Power BI"
+        - "Azure Data Factory"
+        - "SQL Server"
+      status: "archived"
+      type: "analytics"
+
+achievements:
+  - title: "Microsoft MVP Award"
+    date: "2020-2024"
+    description: "Recognized for contributions to Azure community"
+    icon: "star"
+
+  - title: "Published Author"
+    date: "2022"
+    description: "Authored technical book on Azure analytics"
+    icon: "book"
+
+  - title: "Conference Speaker"
+    date: "2023"
+    description: "Presented at major tech conferences globally"
+    icon: "megaphone"
+
+blog_categories:
+  - name: "AI & Machine Learning"
+    description: "Articles about artificial intelligence, machine learning, and related technologies"
+    color: "blue"
+    icon: "cpu"
+
+  - name: "Data Engineering"
+    description: "Data pipelines, processing, and engineering best practices"
+    color: "green"
+    icon: "database"
+
+  - name: "Cloud Platforms"
+    description: "Cloud architecture, Azure services, and platform engineering"
+    color: "orange"
+    icon: "cloud"
+
+  - name: "Development"
+    description: "Software development, coding practices, and technical tutorials"
+    color: "purple"
+    icon: "code"
+
+  - name: "Career & Productivity"
+    description: "Professional development, career advice, and productivity tips"
+    color: "teal"
+    icon: "person"
+
+social_links:
+  - name: "LinkedIn"
+    url: "https://www.linkedin.com/in/michaeljohnpena/"
+    icon: "person"
+    description: "Professional network and updates"
+
+  - name: "GitHub"
+    url: "https://github.com/mjtpena"
+    icon: "github"
+    description: "Open source projects and code"
+
+  - name: "Medium"
+    url: "https://medium.com/@mjtpena"
+    icon: "book"
+    description: "Technical writing and articles"
+
+  - name: "YouTube"
+    url: "https://www.youtube.com/@mjtpena"
+    icon: "play"
+    description: "Technical videos and presentations"
+
+  - name: "Email"
+    url: "mailto:michael@datachain.consulting"
+    icon: "mail"
+    description: "Direct contact"
+
+  - name: "Office Hours"
+    url: "https://outlook.office.com/bookwithme/user/223added151a49e2b74d1759ac409456@playtimesolutions.com.au"
+    icon: "calendar"
+    description: "Book a consultation"
+
+contact:
+  email: "michael@datachain.consulting"
+  linkedin: "https://www.linkedin.com/in/michaeljohnpena/"
+  office_hours: "https://outlook.office.com/bookwithme/user/223added151a49e2b74d1759ac409456@playtimesolutions.com.au"
+  location: "Sydney, Australia"
+  timezone: "AEDT (UTC+11)"
